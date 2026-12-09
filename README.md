@@ -2,7 +2,15 @@
 
 **디자인 규칙을 정해 두는 데서 끝나지 않고, 코드로 지키게 하는 React 디자인 시스템입니다.**
 
-`v0.6.1` · React 19 · Next 16 · HeroUI 3 · Tailwind 4 · WCAG 2.2 AA 목표
+[![gate](https://github.com/Kriedombu/kriedombu-ui/actions/workflows/gate.yml/badge.svg)](https://github.com/Kriedombu/kriedombu-ui/actions/workflows/gate.yml)
+[![버전 v0.6.1](https://img.shields.io/badge/version-v0.6.1-2f6feb)](https://github.com/Kriedombu/kriedombu-ui-readme-preview/releases)
+[![라이선스 MIT](https://img.shields.io/badge/license-MIT-3fa34d)](./LICENSE)
+
+[![접근성 WCAG 2.2 AA 목표](https://img.shields.io/badge/WCAG%202.2-AA%20%EB%AA%A9%ED%91%9C-6f42c1)](./docs/support.md#접근성)
+[![React 19 · Next 16 · HeroUI 3 · Tailwind 4](https://img.shields.io/badge/React%2019%20%C2%B7%20Next%2016-HeroUI%203%20%C2%B7%20Tailwind%204-087ea4?logo=react&logoColor=white)](./docs/getting-started.md#요구-환경)
+[![시험한 브라우저 엔진 chromium · firefox · webkit](https://img.shields.io/badge/tested-chromium%20%C2%B7%20firefox%20%C2%B7%20webkit-2d7d9a)](./docs/support.md#브라우저)
+[![디자인 토큰 DTCG 2025.10](https://img.shields.io/badge/tokens-DTCG%202025.10-e36209)](./docs/api.md#진입점)
+[![AI 에이전트 지원 — 매니페스트 · 조립 린트 · 훅](https://img.shields.io/badge/AI%20%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8-%EB%A7%A4%EB%8B%88%ED%8E%98%EC%8A%A4%ED%8A%B8%20%C2%B7%20%EB%A6%B0%ED%8A%B8%20%C2%B7%20%ED%9B%85-cc785c?logo=claude&logoColor=white)](./docs/ai-agents.md)
 
 웹(사용자가 보는 화면)과 어드민(관리자가 보는 화면)이 함께 쓰는 컴포넌트, 페이지 틀, 토큰을 담은 패키지입니다.
 규칙을 문서에만 두지 않고 조립 린트, 렌더 검사, Claude Code 훅으로 지키게 합니다.
@@ -46,3 +54,7 @@ import { Button, Field, FormFrame } from "kriedombu-ui"
 ```
 
 화면 하나를 통째로 세울 때는 [템플릿 선택](./docs/templates.md)에서 틀을 고르고, 그 틀의 황금 페이지(정답 예)에서 시작합니다.
+
+## 라이선스
+
+[MIT](./LICENSE)
