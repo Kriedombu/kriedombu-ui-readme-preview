@@ -1,4 +1,4 @@
-# 컴포넌트 조립
+# Composition
 
 컴포넌트는 모두 `kriedombu-ui`에서 부릅니다.
 
@@ -12,7 +12,7 @@ import { Button, Field, FormFrame } from "kriedombu-ui"
 
 컴포넌트마다의 사용법(사용할 때, 사용하지 않을 때, 주요 props, 코드)은 데모 앱의 `/parts/<컴포넌트>`에 있습니다. 데모 앱은 [이 레포에서 개발](./development.md)대로 띄웁니다.
 
-## 간격은 부모가 쥡니다
+## Parents own spacing
 
 컴포넌트는 바깥 여백(margin)을 내지 않습니다.
 
@@ -21,7 +21,7 @@ import { Button, Field, FormFrame } from "kriedombu-ui"
 - 앱의 미디어 쿼리나 감싼 div의 margin을 쓰지 않습니다.
 - 표면 안에 놓인 판과 알림은 스스로 평평해집니다(테두리, 그림자 없음).
 
-## 판을 내용 폭 감쌈 안에 두지 않습니다
+## Don't wrap panels in content-width containers
 
 `Panel`을 `self-start`, `items-start`, `w-fit`, `inline-block` 같은 감쌈 안에 두면 폭이 0이 되고 글이 한 자씩 세로로 섭니다.
 `Panel`의 뿌리가 크기 봉쇄 컨테이너(`container-type: inline-size`)라서 제 내용으로 폭을 정하지 않기 때문입니다.
@@ -30,7 +30,7 @@ import { Button, Field, FormFrame } from "kriedombu-ui"
 - 부모 너비로 접는 다른 컴포넌트도 같습니다: `DetailList`, 표, `List`, 폼, 카드 그리드, `Banner`, `Disclosure`, `FilterBar`, `Stepper`, `Pagination` 등
 - 렌더 검사가 이것을 「크기 0인 칸」으로 잡습니다.
 
-## 카드 그리드
+## Card grid
 
 카드의 꼴과 그림 비율은 `CardGrid`가 정하고, 안의 카드는 모두 따릅니다.
 
@@ -44,7 +44,7 @@ import { Button, Field, FormFrame } from "kriedombu-ui"
 - 넣은 그림(`media`)의 비율이 틀과 다르면 틀이 이기고, 개발 중 경고가 나옵니다.
 - `photo.ratio`는 제거 예정입니다. 아직 받지만 새로 쓰지 않고 `ratio`를 씁니다.
 
-### 줄 카드 목록
+### Horizontal card lists
 
 `CardGrid orientation="horizontal"`은 안의 `ProductCard`와 `LinkCard`를 가로 꼴로 그립니다.
 
@@ -53,12 +53,12 @@ import { Button, Field, FormFrame } from "kriedombu-ui"
 - `size`와 `photoRatio`는 받지 않습니다.
 - 손으로 짠 격자(`grid-cols-*`)로 줄 카드를 세우지 않습니다.
 
-### 좁은 폭에서 카드를 감추지 않습니다
+### Don't hide cards at narrow widths
 
 `max-sm:[&>li:nth-child(n+5)]:hidden`처럼 n번째부터 감추면 그 폭의 사용자가 항목을 잃습니다(WCAG 1.4.10).
 마지막 줄 빈칸은 그대로 두고, 줄을 맞추려면 앱이 카드 개수(넷, 여섯)를 고릅니다.
 
-## 칸 나눔
+## Column splits
 
 | 자리 | 컴포넌트 |
 | --- | --- |
@@ -71,7 +71,7 @@ import { Button, Field, FormFrame } from "kriedombu-ui"
 - 비율 칸(`2fr 1fr`)은 두지 않습니다.
 - `asideAt="start"`에서는 첫째 자식이 시작 칸입니다. 부모 800 아래에서는 위로 쌓이고, 제 폭 그대로 시작선에 맞춥니다. 반반(`half`)으로 그림을 가운데 두지 않습니다.
 
-### 필터 칸과 필터 드로어
+### Filter column and filter drawer
 
 왼쪽 필터 칸은 칸 상자 760 아래에서 숨습니다. 그때 대신 보일 필터 드로어 버튼은 `FilterToggle` 안에 둡니다(목록 틀 안에서는 같은 것인 `ListPageFilterToggle`).
 칸과 버튼이 같은 잣대로 바뀌어 둘이 함께 보이지 않습니다.
@@ -79,7 +79,7 @@ import { Button, Field, FormFrame } from "kriedombu-ui"
 드로어의 놓임은 `FilterDrawer placement="auto"` 한 벌로 정합니다. 화면 768 아래는 bottom sheet, 위는 오른쪽 드로어입니다.
 화면 폭 클래스(`md:hidden`, `lg:hidden`)로 버튼이나 드로어 두 벌을 감추지 않습니다.
 
-## 컴파운드 컴포넌트는 이름으로 부릅니다
+## Use compound components by name
 
 `SideNav.Root`처럼 점으로 부르는 하위 컴포넌트는 서버 컴포넌트에서 `undefined`가 됩니다("use client" 파일에서 함수에 붙인 값이라서).
 같은 컴포넌트를 이름으로도 내보내므로, 서버에서도 이름으로 import합니다.
@@ -101,7 +101,7 @@ import { NavDrawer, NavDrawerRow } from "kriedombu-ui"
 
 사이드 내비게이션은 앱이 짜지 않고 `AdminFrame`의 `nav`로 넘깁니다([템플릿 선택](./templates.md)).
 
-## 앱 공용 도우미
+## App helpers
 
 목록 쿼리, 저장 폼, 멱등성 키, 뒤로·앞으로 때 새로고침은 `kriedombu-ui/app`과 `kriedombu-ui/app/next`에 있습니다.
 

@@ -1,10 +1,10 @@
-# 템플릿 선택
+# Templates
 
 셸 틀 하나를 앱 레이아웃에 두고, 화면마다 페이지 틀 하나를 고릅니다.
 
 페이지 뼈대(`main`, 셸, 헤더, 사이드 내비게이션, `Container`, `PageHead`)는 틀 밖에서 그리지 않습니다. 조립 린트 `no-page-skeleton`이 막습니다.
 
-## 셸 틀
+## Shell frames
 
 | 틀 | 사용할 때 | 쓰지 않을 때 |
 | --- | --- | --- |
@@ -19,7 +19,7 @@
 - `defaultIsRail`, `isRail`, `onRailChange`: 접힘. 쿠키 저장은 앱이 하고, 서버 레이아웃이 읽어 `defaultIsRail`로 넘깁니다.
 - `current`: 지금 위치. 안 주면 주소로 고릅니다.
 
-## 페이지 틀
+## Page frames
 
 | 틀 | 사용할 때 | 쓰지 않을 때 |
 | --- | --- | --- |
@@ -31,7 +31,7 @@
 | `DocumentPage` | 문서 한 장을 앞뒤로 넘기며 봅니다(검토, 미리 보기 — 위 줄에 뒤로, 제목, 앞뒤 이동). | 행동이 많은 객체(`DetailPage`) |
 | `FocusPage` | 셸 밖에서 한 가지 일만 합니다(로그인 — 가운데, 둘로 나눔). | 셸 안의 입력(`FormPage`) |
 
-## 황금 페이지와 샘플 화면
+## Golden pages and sample screens
 
 황금 페이지는 틀마다 하나씩 둔 정답 예입니다. 패키지 파일을 복사해 시작합니다.
 
@@ -48,19 +48,19 @@
 | `DocumentPage` | `/golden/document-page` | `kriedombu-ui/dist/golden/document-page.tsx` | `/screens/admin/review/1` |
 | `FocusPage` | `/golden/focus-page` | `kriedombu-ui/dist/golden/focus-page.tsx` | `/screens/login` |
 
-## 틀이 정하는 것
+## What frames decide
 
 - 영역 이름은 틀이 닫았습니다. 폭과 간격은 열거형만 받습니다.
 - 영역 순서가 곧 화면 읽기 순서이고 Tab 순서입니다.
 
-### 행동 자리
+### Action placement
 
 행동은 데이터로만 받고, 버튼은 틀이 그립니다. 받는 것은 링크, 누름, 제출, 인쇄, 이름 붙은 메뉴입니다.
 
 - 넘치는 보조 행동은 「더보기」로 접습니다. 넓으면 보조 둘까지 보이고, 부모 너비 480 아래는 모두 접습니다.
 - 아이콘은 컴포넌트로 넘깁니다(`icon: Plus`). 글 앞에 놓이고, 한 줄에서 아이콘이 있는 행동과 없는 행동을 섞지 않습니다.
 
-### 띠와 첫 화면
+### Bands and hero
 
 | 하고 싶은 것 | 쓰는 것 |
 | --- | --- |
@@ -71,7 +71,7 @@
 띠의 바탕, 여백, 글과 그림의 비율, 쌓는 폭은 틀이 정합니다. 앱은 띠를 손으로 그리지 않습니다.
 `hero.text`(설명)는 머리 설명보다 한 단계 큰 흐린 글로, 제목 아래 24에 섭니다.
 
-### 따라오는 칸
+### Sticky columns
 
 | 하고 싶은 것 | 쓰는 것 |
 | --- | --- |
@@ -82,7 +82,7 @@
 - 옆칸 안 판에 `sticky`를 걸지 않습니다.
 - `mainSticky`는 `asideSticky`와 같은 위치, 같은 잣대이고 칸마다 따로 잽니다. 둘 다 켜면 짧은 칸이 따라옵니다.
 
-### 제목 자리
+### Title placement
 
 - **상품 상세처럼 제목이 사진 옆에 설 때:** `DetailPage`의 `headerAt="aside"`. 같은 `header`를 옆칸 맨 위에 그립니다. 한 열이면 사진 → 제목 → 구매 칸 순서이고, 머리 행동은 받지 않습니다.
 - **셸 밖 한 가지 일(`FocusPage`):** 판과 판 안 맨 위 제목, 설명(`header`)을 틀이 그립니다. 로고 줄은 `top`, 실패 알림은 판 밖 위 `notice`입니다. 판 안에 날 `h1`이나 `SectionHead level={1}`을 두지 않습니다.

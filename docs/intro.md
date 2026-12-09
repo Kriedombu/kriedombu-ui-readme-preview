@@ -1,12 +1,12 @@
-# 소개
+# Introduction
 
 kriedombu-ui는 웹(사용자가 보는 화면)과 어드민(관리자가 보는 화면)이 함께 쓰는 React 디자인 시스템 패키지입니다.
 컴포넌트, 페이지 틀, 토큰(DTCG), 테마, 조립 린트, 렌더 검사를 한 패키지로 냅니다.
 React 19, HeroUI 3, react-aria, Tailwind 4 위에서 동작합니다.
 
-## 설계 원칙
+## Design principles
 
-### 1. 시스템이 정하고 화면이 따릅니다
+### 1. The system decides, screens follow
 
 화면이 고르는 것은 세 가지뿐입니다.
 
@@ -16,7 +16,7 @@ React 19, HeroUI 3, react-aria, Tailwind 4 위에서 동작합니다.
 
 앱이 컴포넌트에 `className`이나 `style`을 넘겨 모양을 덮으면 조립 린트(`no-restyle`)가 막습니다.
 
-### 2. 지어내지 않고 레퍼런스에서 고릅니다
+### 2. Pick from references, don't invent
 
 | 무엇 | 따르는 것 |
 | --- | --- |
@@ -26,21 +26,21 @@ React 19, HeroUI 3, react-aria, Tailwind 4 위에서 동작합니다.
 | 접근성 | WCAG 2.2 AA(목표) |
 | 토큰 형식 | DTCG 2025.10 |
 
-### 3. 규칙은 코드로 지키게 합니다
+### 3. Rules are enforced in code
 
 조립 린트 16규칙, 렌더 검사, Claude Code 훅이 어긴 곳을 알립니다.
 알림마다 고칠 것과 대신 쓸 컴포넌트가 함께 나옵니다.
 
-### 4. 에이전트가 조립해도 흐트러지지 않게 합니다
+### 4. Agent-built screens stay consistent
 
 컴포넌트 매니페스트(사용할 때, 속성, 놓일 자리)와 틀마다의 정답 예(황금 페이지)를 패키지에 함께 싣습니다.
 
-### 5. 문서의 코드는 실제로 돕니다
+### 5. Code in the docs actually runs
 
 문서와 가이드의 코드 예는 게이트가 컴파일하고 린트합니다.
 [시작하기](./getting-started.md)의 PostCSS, 앱 CSS, 루트 레이아웃 코드는 새 앱에 그대로 넣어 빌드해 봅니다.
 
-## 시스템 구성
+## System overview
 
 층 이름은 Atomic Design을 따릅니다. 아래 층이 위 층을 받치고, 맨 위의 검사가 앱의 조립을 봅니다.
 
@@ -59,7 +59,7 @@ React 19, HeroUI 3, react-aria, Tailwind 4 위에서 동작합니다.
 - 템플릿은 영역 이름이 닫혀 있고 데이터만 받습니다.
 - 배치(`Stack`, `Row`, `Columns`, `Split`, `CardGrid`)도 컴포넌트입니다. 간격과 칸 나눔은 부모 컴포넌트가 열거형으로 쥐고, 앱은 margin이나 손으로 짠 격자를 쓰지 않습니다.
 
-## 규모
+## Scale
 
 2026-12-09에 잰 값입니다.
 
@@ -77,7 +77,7 @@ React 19, HeroUI 3, react-aria, Tailwind 4 위에서 동작합니다.
 | 그림 비교 조각 | 12,128 (테마 4 × 폭 2 × 모서리 2 = 16조합) |
 | 게이트 단계 | 49 |
 
-## 이 문서의 낱말
+## Glossary
 
 | 낱말 | 업계 용어 | 뜻 |
 | --- | --- | --- |

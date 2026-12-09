@@ -1,6 +1,6 @@
-# 변경 기록
+# Changelog
 
-버전 번호는 주.부.수를 따릅니다. 0.x에서는 부 버전이 호환되지 않는 변경을 담을 수 있고, 그런 변경은 늘 「⚠️ 호환되지 않는 변경」에 옮기는 법과 함께 적습니다.
+버전 번호는 주.부.수를 따릅니다. 0.x에서는 부 버전이 호환되지 않는 변경을 담을 수 있고, 그런 변경은 늘 「⚠️ Breaking changes」에 옮기는 법과 함께 적습니다.
 
 ## [0.6.1](https://github.com/Kriedombu/kriedombu-ui-readme-preview/releases/tag/v0.6.1) — 2026-12-09
 
@@ -8,7 +8,7 @@
 
 출시 2026-12-09 · 수 버전(고침)
 
-### 고침
+### Fixes
 
 - **`DataTable`**: 좁은 폭 리스트 꼴의 값 칸 · 제목 칸에서 `CellText`(16rem) · `CellLink`(18rem)가 칸보다 넓으면 칸 밖으로 넘쳤습니다. 이제 칸 안에서 말줄임합니다.
 - **`Truncate`**: `maxWidth` 값이 CSS 변수 `--kui-truncate-max`로 넘어갑니다. 리스트 꼴에서만 `min(최대, 100%)`로 묶고, 표 칸 · 격자 열은 고정 최대 폭 그대로라 열이 글 전체 폭으로 늘지 않습니다.
@@ -21,9 +21,9 @@
 
 출시 2026-12-08 · 부 버전(기능) — 0.x에서는 부 버전이 호환되지 않는 변경을 담을 수 있음
 
-### 새 기능
+### Features
 
-#### 템플릿
+#### Templates
 
 - **`FocusPage` `header`**: 틀이 판(`Panel`)과 페이지 제목을 그립니다. `header`(제목 · 설명 · `isHidden`만)를 주면 판 안 맨 위에 제목 h1(`--kui-t` 700 — 다른 페이지 틀 제목과 같은 크기)과 설명(`--kui-x` 흐린 색)이 서고, `children`은 판 안 내용(폼)이 됩니다.
 - **`FocusPage` 간격**: 제목 ↔ 설명, 머리 ↔ 폼 사이는 `--kui-k`입니다. 한 열 사이는 16 그대로입니다.
@@ -44,7 +44,7 @@
 - **히어로 간격**: [분류 글 · 제목] ↔ 설명 사이가 `--kui-space-5`(24)로 넓어집니다. 분류 글 ↔ 제목 사이 4, 설명 ↔ 행동 줄 사이는 그대로입니다. 띠 글 칸 안에 분류 글과 제목을 묶는 칸(`.kui-hero-head`)이 하나 생겼습니다.
 - **히어로만 바뀜**: 머리 설명 줄과 `PageHead size="display"`의 설명은 `--kui-x` 그대로입니다.
 
-#### 컴포넌트
+#### Components
 
 - **`CardGrid orientation="horizontal"`**: 그림 + 글이 가로로 놓인 줄 카드 목록 격자입니다. 안의 `ProductCard` · `LinkCard`(card)는 `orientation`을 적지 않고 격자를 따릅니다. 카드에 다르게 적으면 격자가 이기고 개발 중 경고가 납니다.
 - **가로 격자 열**: 최소 칸 256 하나로 끝까지 채웁니다(열 수를 적지 않음). 부모 1168에서 네 열, 928에서 세 열, 좁으면 한 열입니다. 틈은 세로 카드와 같습니다(줄 `max(--kui-card-p, 16)` · 열 16 · `cardVariant="inset"`이면 그 0.75).
@@ -57,18 +57,18 @@
 - **`asideAt` 제약**: `layout="aside"`만 받습니다(`half` · `filter`는 tsc 오류). 기본은 `end`(지금과 같음)입니다.
 - **`CardGrid`는 카드를 감추지 않음**: 좁은 폭에서 n번째부터 카드를 감추는 기능은 두지 않습니다. 감추면 그 폭의 사용자가 항목을 잃기 때문입니다(WCAG 1.4.10). 마지막 줄을 맞추려면 앱이 카드 개수(넷 · 여섯)를 고릅니다. 코드 바뀜은 없고 사용법 · README에 적었습니다.
 
-#### 함수 · 훅
+#### Functions & hooks
 
 - **`dateText(value, { style: "short", today? })`**: 차트 축용 짧은 꼴 「10.12」를 냅니다. `today`(기준 날)와 해가 다르면 숫자 꼴 「2025.12.29」로 냅니다. 짧은 꼴은 요일을 받지 않습니다(타입으로 막음).
 - **`dateRangeText(from, to, { style: "short", today })`**: 툴팁 · 글 요약의 기간 「11.16 - 11.22」를 냅니다. 양 끝마다 같은 연도 규칙을 따릅니다.
 - **차트 날짜 글**: `Bars` · `AreaChart`의 날짜 축 `label`은 짧은 꼴, 툴팁 `range`는 `dateRangeText` · `dateText`로 만든다고 사용법에 적었습니다. 컴포넌트 API는 그대로입니다.
 - **날짜 글 범위**: 런타임 ICU 없이 셈합니다. 하이픈 꼴 「2026-10-12」와 24시간 「09:00」은 지금처럼 내지 않습니다.
 
-### 고침
+### Fixes
 
 - **`AdminFrame`**: 사이드 내비게이션 아래 끝 사용자 메뉴 버튼이나 상단바에 포커스가 가도 문서가 밀리지 않습니다. 틀 위 띠(`--kui-top-h`)가 보이는 동안 사이드 내비게이션이 그만큼 줄어 첫 화면에서 아래 끝이 화면 안에 있습니다. 띠가 없는 화면의 모양은 그대로이고, 앱에서 고칠 것 없음.
 
-### 조립 린트 · 검사
+### Lint & checks
 
 앱에서 새 빨강이 날 수 있습니다. 메시지가 고칠 것과 대신 쓸 컴포넌트를 가리킵니다. 정말 예외인 린트 자리는 그 줄 위에 `kui-allow 규칙: 이유`를 적습니다(`kriedombu-ui check`가 탈출 장부로 셈).
 
@@ -84,7 +84,7 @@
 - **렌더 검사 잘림 판정**: 잘린 글 · 잘린 버튼은 자르는 상자의 좌표계에서 잽니다. 기운 상자 안에서 정말 넘친 글과 밀려 나간 줄은 그대로 위반입니다. 크기 0인 그림 · 알약 판별도 레이아웃 크기로 잽니다.
 - **렌더 검사 크기 0인 칸**: 보이는 크기 봉쇄 칸(`container-type`이 `inline-size` · `size` — `Panel` 등)에 글이나 자식이 있는데 내용 폭이 1px 아래면 위반입니다. `self-start` · `items-start` · `w-fit` 감쌈 안에서 폭이 0이 되므로, 감쌈을 늘이거나 `Row` · `Split`의 칸에 둡니다. 보고서에 `zeroBoxes`가 생깁니다.
 
-### 옮기는 법
+### Migration
 
 **`FocusPage`** — 판 안 `SectionHead level={1}`이나 날 `h1`로 제목을 그리던 로그인 화면. 제목 크기가 `SectionHead`(`--kui-s`)에서 `--kui-t`로 한 단계 커집니다.
 
@@ -148,14 +148,14 @@ hero={{ eyebrow: "자리표시", title: "…", text: "보조 설명 문장." }}
 
 출시 2026-12-08 · 수 버전(고침)
 
-### 고침
+### Fixes
 
 - **`TextLink isStandalone`**: 글 맞춤을 부모에게 맡깁니다. 세로 flex 칸에서 링크가 칸 폭으로 늘면 글이 가운데로 쏠리던 것을 고쳤습니다. 가운데 둘 자리는 부모가 `text-align` · 정렬로 정합니다.
 - **`Photo placeholder="tone"` 표지 글(`cover`)**: 글 크기가 칸의 짧은 변을 따릅니다(cqw → cqmin). 세로 칸(2:3 · 3:4 · 1:1)은 그대로이고, 가로 칸(4:3 · 16:9)은 높이에 맞춰 줄어 제목 네 줄과 보조 글이 칸 안에 남습니다.
 - **`Photo` 작은 썸네일**: 짧은 변이 120px 아래(제목 12px 아래)면 표지 글을 감추고 색 · 위 선만 보입니다. 이름은 그대로 `alt`가 집니다.
 - **`LinkCard` 제목**: 두 줄에서 말줄임합니다(`ProductCard` 이름과 같은 꼴). 링크의 접근 이름은 전체 글 그대로입니다.
 
-### 조립 린트 · 검사
+### Lint & checks
 
 앱에서 새 빨강이 날 수 있습니다. 메시지가 고칠 것과 대신 쓸 컴포넌트를 가리킵니다. 정말 예외인 린트 자리는 그 줄 위에 `kui-allow 규칙: 이유`를 적습니다(`kriedombu-ui check`가 탈출 장부로 셈).
 
@@ -173,13 +173,13 @@ hero={{ eyebrow: "자리표시", title: "…", text: "보조 설명 문장." }}
 
 출시 2026-12-07 · 부 버전(기능) — 0.x에서는 부 버전이 호환되지 않는 변경을 담을 수 있음
 
-### ⚠️ 호환되지 않는 변경
+### ⚠️ Breaking changes
 
-- **`SummaryPanel` `isSticky` 제거**: 내릴 때 따라오는 길을 페이지 틀의 `asideSticky` 하나로 모았습니다. 쓰던 곳은 tsc 오류가 납니다. 아래 「옮기는 법」을 따릅니다.
+- **`SummaryPanel` `isSticky` 제거**: 내릴 때 따라오는 길을 페이지 틀의 `asideSticky` 하나로 모았습니다. 쓰던 곳은 tsc 오류가 납니다. 아래 「Migration」을 따릅니다.
 
-### 새 기능
+### Features
 
-#### 템플릿
+#### Templates
 
 - **`SiteFrame` 새 자리**: 헤더 검색 · 주요 행동 · 계정 메뉴 · 헤더 위 띠 · 푸터 여러 열 · 로고 줄을 받습니다. 모두 데이터로 받고 틀이 그립니다. 새 속성은 모두 선택이라 기존 코드는 그대로 돕니다.
 - **`SiteFrame` 헤더 순서**: 로고 → 메뉴 → 검색 → 아이콘 링크 → 모드 → 주요 행동 → 계정 → 드로어 버튼으로 고정입니다.
@@ -214,7 +214,7 @@ hero={{ eyebrow: "자리표시", title: "…", text: "보조 설명 문장." }}
 - **`asideSticky` 조건**: 두 열일 때만 따라옵니다(옆칸 320 · 256은 부모 너비 800부터, `asideWidth="half"`는 760부터). 위치는 헤더 아래 `--sec`(compact 24 · regular 32 · roomy 40)이고, 한 열에서는 옆칸이 본문 아래에 놓입니다.
 - **`asideSticky` 높이 잣대**: 옆칸이 쓸 수 있는 높이(`--kui-screen-h` − 헤더 − 위 틈)보다 길면 따라오지 않습니다. 화면 아래 고정 막대가 옆칸 아래(주 버튼)를 덮지 않고, 헤더 · 막대 · 화면 높이가 바뀌면 다시 잽니다. 높이 480 아래 화면은 자바스크립트 전에도 따라오지 않습니다(WCAG C34). 옆칸 폭은 그대로 `256 | 320 | "half"`입니다.
 
-#### 컴포넌트
+#### Components
 
 - **`Banner` block 홍보 판**: `eyebrow`(제목 위 짧은 분류 글 — `--kui-x`) · `actions`(행동 둘까지 — 앞 주 버튼 · 뒤 보조 버튼, `BannerAction`) · `media`(`{ src?, alt, seed?, cover? }` — 끝 칸 그림 16:9)를 받습니다. 새 타입 `BannerMedia`를 내보냅니다.
 - **`Banner` 배치**: 배너 폭 641 이상에서 글 3 : 그림 2입니다. 640 아래는 한 열이고, `alt=""`(장식) 그림은 숨기고 뜻 있는 그림은 글 위로 쌓습니다. `actions`와 `href`(배너 전체 링크)는 함께 쓸 수 없습니다(타입으로 막음).
@@ -234,7 +234,7 @@ hero={{ eyebrow: "자리표시", title: "…", text: "보조 설명 문장." }}
 - **`StatTiles`로 옮기기**: 숫자 줄 밖 `Panel` 제목에 등급을 넣던 화면은 숫자 줄 안 한 칸으로 옮길 수 있습니다(`{ id: "tier", label: "등급", value: "플러스", hint: "기한 없음" }`).
 - **`StickyBar`**: 스스로 `--kui-bottom-h`를 적습니다. 막대 앞의 자리 div(`data-slot="sticky-bar-space"`)는 제거했고, 저장 막대 꼴의 띄움도 높이에 들어갑니다. `--kui-float-h`도 `usePageVar`와 같은 장부로 적어 서로 덮어쓰지 않습니다(뜻은 그대로).
 
-#### 토큰 · 테마
+#### Tokens & themes
 
 - **`--kui-bottom-h`**: 화면 아래에 고정한 막대의 쉬는 높이 합입니다(막대 + 띄움 · 화면 키보드 올림은 뺌). `--kui-screen-h`가 그만큼 줄고(`calc(100dvh - var(--kui-bottom-h))`), 문서 끝 여백은 `html { padding-bottom }` 한 곳에 생깁니다(WCAG C43).
 - **`--kui-bottom-h` 효과**: 화면 높이 틀(`FocusPage` · 오류 페이지 · 목록 옆 상세 · 문서 틀 · `AdminFrame`과 사이드 내비게이션)이 막대 옆에서 헛 스크롤되거나 아래 끝이 가리던 것이 풀립니다. `scroll-padding-bottom`과 아래 토스트 자리도 `--kui-bottom-h`를 봅니다.
@@ -244,7 +244,7 @@ hero={{ eyebrow: "자리표시", title: "…", text: "보조 설명 문장." }}
 - **`themeToCss` `extra`**: 역할 밖 앱 값을 모드마다 같은 블록에 넣습니다. 이름 없는 기본 출력은 그대로입니다.
 - **새 색 역할 다섯**: 반전 판 `--inverse` · `--inverse-foreground` · `--inverse-muted` · `--inverse-link` · `--inverse-focus`입니다. 라이트에서 짙고 다크에서 옅으며, 글 · 보조 글 · 링크 대비 4.5, 포커스 3을 지킵니다(프리셋 테마 · 생성한 테마 모두).
 
-#### 함수 · 훅
+#### Functions & hooks
 
 - **`dateText(value, options?)` · `dateRangeText(from, to, options?)`**: `options`(`DateTextOptions`)로 꼴을 고릅니다. 숫자 「2026.10.12」(기본 · 그대로) · `style: "monthDay"` 「10월 12일」 · `style: "long"` 「2026년 10월 12일」입니다.
 - **요일 · 기준 날**: `weekday: true`면 「10월 12일(월)」입니다. 월일 꼴에 `today`(기준 날)를 주면 다른 해일 때만 연도를 붙여 「2027년 1월 4일」입니다. 숫자 꼴은 요일 · 기준 날을 받지 않습니다(타입으로 막음).
@@ -252,16 +252,16 @@ hero={{ eyebrow: "자리표시", title: "…", text: "보조 설명 문장." }}
 - **날짜 문구**: 요일 낱말 · 꼴 글은 `ko.date.weekdays` · `monthDay` · `long` · `withWeekday`에 있습니다. 런타임 ICU 없이 셈하므로 서버와 브라우저가 같은 글을 냅니다.
 - **`usePageVar("--kui-bottom-h", ref)`**: 앱의 아래 고정 막대(검토 막대 등)는 이 한 줄로 높이를 적기만 합니다. 막대가 둘이면 합으로 쌓이고 `StickyBar`는 앱 막대 위에 섭니다. `PageVar`에 이름 하나를 더했습니다.
 
-#### 명령 · 에이전트
+#### Commands & agents
 
 - **`kriedombu-ui theme --root 선택자 --extra 이름=값`**: `themeToCss`의 `root` · `extra`를 명령에서 줍니다.
 
-### 고침
+### Fixes
 
 - **날짜 글 함수**: 시각이 든 ISO(「2026-12-07T00:05:00Z」 · 「…+09:00」 · 「2026-12-07T09:05」)를 빈 글로 내던 것을 고쳤습니다. 시간대가 붙은 값은 서울 시각(+09:00)으로 바꿉니다. `timeText`도 시각이 든 날짜 값을 받습니다.
 - **이름 테마의 라이트 스코프**: 조상 다크 꼴에 `:not([data-theme="light"])`를 걸어, 다크 페이지 안 `Scope mode="light"`가 라이트로 나옵니다.
 
-### 조립 린트 · 검사
+### Lint & checks
 
 조립 린트 규칙이 아홉에서 열넷으로 늘었습니다. 앱에서 새 빨강이 날 수 있고, 메시지가 대신 쓸 컴포넌트를 가리킵니다. 정말 예외인 자리는 그 줄 위에 `kui-allow 규칙: 이유`를 적습니다(`kriedombu-ui check`가 탈출 장부로 셈).
 
@@ -277,7 +277,7 @@ hero={{ eyebrow: "자리표시", title: "…", text: "보조 설명 문장." }}
 - **렌더 검사 ⑦ 행동 줄 아이콘 섞임**: 한 줄에 아이콘 있는 행동과 없는 행동이 섞이면 위반입니다.
 - **`kriedombu-ui check` 테마 루트**: `<html>`에만 묶인 테마 블록(색 역할을 `:root[data-theme="dark"]` · `html.dark`에만 적은 규칙)을 빨강으로 봅니다. `themeToCss`의 `root`로 만들면 됩니다. 예외는 `kui-allow theme-root: 이유`입니다.
 
-### 옮기는 법
+### Migration
 
 **`SummaryPanel isSticky` → `asideSticky`**
 
@@ -303,15 +303,15 @@ Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에�
 
 출시 2026-12-07 · 수 버전(고침)
 
-### 새 기능
+### Features
 
-#### 명령 · 에이전트
+#### Commands & agents
 
 - **`"kriedombu-ui".render.env`**: package.json의 이 자리(이름 → 글)를 `hook stop`이 띄우는 `next build` · `next start`에 함께 넘깁니다. 예: `{ "NEXT_PUBLIC_REVIEW": "1" }`.
 - **로그인 뒤 화면 재기**: 검토 · 시험 빌드에서만 로그인을 여는 앱은 `render.env`에 그 환경을 적으면 준비 모듈(`render.setup`)이 로그인한 뒤 화면을 잽니다. 전에는 일반 빌드라 로그인하지 못해 끝낼 때마다 「재지 못함」으로 막았습니다.
 - **`render.env` 검사**: 값이 글이 아니거나 이름이 환경 변수 꼴이 아니면 막습니다. 이미 떠 있는 `next dev`는 그 서버를 그대로 씁니다.
 
-### 고침
+### Fixes
 
 - **`hook lint` · `hook stop` 한글 경로**: 프로젝트 폴더(`CLAUDE_PROJECT_DIR` · 입력 cwd)와 고친 파일 경로를 디스크 표기로 바꿔 씁니다. 맥은 한글 이름을 NFD(자모 분해)로 두는데 Claude Code는 NFC로 넘겨, `hook stop`의 next build가 React를 두 벌 실어 「reading 'useContext'」로 깨지고 `hook lint`는 조용히 건너뛰었습니다.
 - **`check` · `copies` 한글 경로**: `check` 인자와 한 벌 검사(`copies`)의 앱 폴더도 같은 방식으로 읽습니다.
@@ -326,27 +326,27 @@ Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에�
 
 출시 2026-12-07 · 부 버전(기능) — 0.x에서는 부 버전이 호환되지 않는 변경을 담을 수 있음
 
-### 새 기능
+### Features
 
-#### 템플릿
+#### Templates
 
 - **`header.parentLink` · `PageHead parentLink`**: `{ href, label }`를 주면 제목 위 자기 줄에 상위 화면 링크를 그립니다. 웹 셸에서 폭과 상관없이 같은 꼴이고, 인쇄에서는 빠집니다. 상위 이동은 맥락마다 하나이고 제목은 늘 내용 시작선에 섭니다.
 - **`AdminFrame`의 상위 이동**: 상단바에 현재 위치가 있으므로 `parentLink`를 넘기지 않습니다. 대신 `SetCrumb parentHref`로 바로 위 칸 주소(온 목록의 조건)를 바꿉니다.
 - **`header.back` · `PageHead back` 제거 예정(deprecated)**: 지금은 `parentLink`와 같은 자리에 그립니다. `parentLink`로 옮깁니다. `DocumentPage` 앱 바의 뒤로는 그대로입니다.
 
-#### 컴포넌트
+#### Components
 
 - **`StatusTabs wrap={false}`**: 줄을 바꾸지 않고, 넘치면 칩 줄이 제 안에서 가로로 스크롤합니다. 높이가 정해진 막대(검토 막대 · 좁은 머리 줄)에 씁니다.
 - **한 줄 꼴 포커스**: 칩 포커스 테두리가 스크롤 칸에 잘리지 않게 둘레를 둡니다. Tab으로 옮기면 가려진 칩이 보이는 자리로 밀립니다. 기본(`wrap` 생략 · `true`)은 그대로 줄바꿈입니다.
 - **`wrap={false}`로 옮기기**: 막대에서 줄지 않게 `shrink-0`으로 감쌌던 앱 요소는 `wrap={false}`로 바꿀 수 있습니다.
 
-#### 명령 · 에이전트
+#### Commands & agents
 
 - **`kriedombu-ui render <주소…> --setup <모듈>`**: 재기 전에 준비 모듈(앱 폴더 기준 경로)의 `export default async (page, { baseURL }) => …`를 한 번 부릅니다. 같은 브라우저 문맥이라 로그인 쿠키 · 저장소가 이어집니다.
 - **`hook stop`의 `render.setup`**: package.json `"kriedombu-ui".render.setup`을 같은 길로 넘깁니다. 준비 모듈이 없거나 실패하면 통과가 아니라 「재지 못함」으로 다룹니다.
 - **render paths 복원**: 로그인 뒤 화면을 render paths에서 빼 두었던 앱은 준비 모듈을 적고 다시 넣을 수 있습니다.
 
-### 고침
+### Fixes
 
 - **뒤로 버튼 정렬**: `PageHead` 뒤로와 `DocumentPage` 위 줄 뒤로의 시작 방향 음수 마진을 없앴습니다. 버튼 상자가 다른 컨트롤처럼 줄 시작 끝선에서 시작합니다. 판 아래 머리(상세 · 등록 화면)에서 화살표만 판 안 글줄보다 튀어나와 보이던 것을 고쳤습니다. 앱에서 고칠 것 없음.
 - **`DocumentPage` 앱 바 뒤로**: 폭과 상관없이 왼쪽 화살표 아이콘 버튼 하나(`BackButton iconOnly` — 화살표 20 · 버튼은 밀도 높이 32/40/48 · 제목과 사이 12/16)입니다. 이름과 툴팁은 상위 화면 이름(`bar.back.label`)입니다. 틀 폭 480 이상에서 「화살표 + 글」로 바꾸던 두 벌은 없앴습니다.
@@ -357,7 +357,7 @@ Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에�
 - **`StatusTabs` 지금 탭 모양**: 바탕 `accent-soft` · 테두리 `accent` · 굵기 600으로 바꿨습니다(전에는 회색 중립). 선택한 채 올리면 `accent-soft-hover`이고, 강제 색 모드는 그대로(Highlight 2px)입니다.
 - **`StatusTabs` 칩 높이**: 32 → 24로 얇아졌습니다(`FilterChips`와 같음 · 밀도와 상관없음 · WCAG 2.5.8 24 이상). 통계 도구 줄의 단위 칩도 24입니다. 그림 비교 기준을 둔 앱은 다시 찍습니다.
 
-### 조립 린트 · 검사
+### Lint & checks
 
 - **`no-hand-surface` 그림자**: 테마 그림자(`shadow-surface` · `shadow-field` · `shadow-overlay`)와 앱이 `@theme`에 더한 그림자 이름을 그림자로 셉니다. 색 역할과 이름이 겹쳐도(`surface`) 그림자입니다. 그림자 색(`shadow-separator` · `shadow-red-500/20` · `shadow-[#000]`)과 `shadow-none`은 세지 않습니다.
 - **`no-hand-surface` ring**: `ring` · `ring-1` · `inset-ring`을 테두리 폭으로 셉니다. 폭 0(`ring-0` · `border-0`)은 세지 않습니다. 앱에서 새로 잡히는 손 카드는 `Panel` 등 표면 컴포넌트로 바꿉니다.
@@ -373,9 +373,9 @@ Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에�
 
 출시 2026-12-05 · 부 버전(기능) — 0.x에서는 부 버전이 호환되지 않는 변경을 담을 수 있음
 
-### 새 기능
+### Features
 
-#### 템플릿
+#### Templates
 
 - **셸 틀 셋**: `SiteFrame`(헤더 → 본문 → 푸터) · `AdminFrame`(사이드 내비게이션 → 상단바 → 본문) · `PlainFrame`(본문만)입니다. 앱 레이아웃에 하나를 두고, `main id="main"`은 틀이 그립니다.
 - **페이지 틀 일곱**: `ListPage`(+ `ListPageFilterToggle`) · `DetailPage` · `FormPage` · `OverviewPage` · `ListDetailPage` · `DocumentPage` · `FocusPage`입니다. 영역 순서가 곧 랜드마크 · Tab 순서이고, 불러오는 중은 `loading`, 머리 아래 알림은 `notice`입니다.
@@ -384,7 +384,7 @@ Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에�
 - **템플릿 선택 안내**: README 「템플릿 선택」 표와 데모 앱 `/guide`(황금 페이지 링크)에 적었습니다.
 - **`DocumentPage` 위 줄 뒤로**: 작은 글 링크에서 `BackButton`으로 바꿨습니다. 같은 줄 맨 앞이고, 틀 폭 480 이상은 화살표 + 글, 좁으면 화살표만입니다.
 
-#### 컴포넌트
+#### Components
 
 - **`BackButton iconOnly`**: 글을 숨기고 화살표만 그립니다. 이름(`label`)은 스크린 리더 이름과 툴팁으로 남습니다. 앱 바 꼴 위 줄이 좁을 때 씁니다.
 - **`PageHead` 뒤로 정렬**: 화살표를 본문 시작 끝선에 맞췄습니다(버튼 안쪽 여백만큼 음수 마진 · 누르는 면적 그대로).
@@ -398,11 +398,11 @@ Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에�
 - **판 안 빈 화면**: 판 안에서는 `EmptyState variant="line"`을 씁니다.
 - **바깥 여백 없음**: 컴포넌트는 바깥 여백을 내지 않습니다. `AlertActions` · `AlertList`의 위 간격 8은 이제 부모 `Alert`가 줍니다. `Alert` 밖에 따로 둔 경우는 위 여백이 없어지므로 배치 컴포넌트 gap으로 줍니다.
 
-#### 토큰 · 테마
+#### Tokens & themes
 
 - **폭 토큰 넷**: `--kui-focus-max` 400 · `--kui-phone-max` 480 · `--kui-column-max` 560 · `--kui-panel-w` 400을 더했습니다(`tokens.json`에도 있음).
 
-#### 명령 · 에이전트
+#### Commands & agents
 
 - **명령 `kriedombu-ui check [폴더…]`**: 컴포넌트 덮기 · 탈출 장부 · Pretendard 버전을 봅니다.
 - **명령 `kriedombu-ui render <주소…>`**: 띄운 앱의 페이지를 렌더 검사로 잽니다.
@@ -413,7 +413,7 @@ Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에�
 - **황금 페이지 `dist/golden/<slug>.tsx`**: 템플릿 10마다 하나입니다(셸 틀은 앱 레이아웃 꼴 · 페이지 틀은 화면 한 장). 패키지 이름으로만 부르므로 앱에 그대로 옮겨 쓸 수 있습니다.
 - **`dist/manifest/AGENTS.md`**: 앱 루트 AGENTS.md 샘플입니다(읽을 경로와 끝내기 전 검사 명령만). README가 가리킵니다.
 
-### 고침
+### Fixes
 
 - **피어 의존성 `next`**: 테스트한 Next를 `16.4.5` → `16.5.0`으로 올렸습니다. 12월 15일 보안 패치가 16.5.x 줄에만 들어갑니다. `kriedombu-ui/next`(NextRouter · BackForwardRefresh 등)를 쓰는 앱은 Next를 16.5.0으로 함께 올립니다. README · `/guide` 설치 줄의 `next@` 버전도 바꿨습니다.
 - **피어 의존성 `pretendard` 1.3.9**: 앱이 글꼴 파일을 `next/font/local`로 싣습니다(README 참고). 이미 적은 앱은 그대로입니다.
@@ -431,7 +431,7 @@ Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에�
 - **`TimeField` 문구**: 오전/오후 구획의 글 · 읽는 글(aria-valuetext)과 시 구획의 읽는 글(「오후 2시」 · 「14시」)을 `copy.time`(`am` · `pm` · 새 `hourUnit`)으로 만듭니다. `CopyProvider`로 문구를 덮어 쓰는 앱은 `time.hourUnit`을 함께 줄 수 있습니다.
 - **`TimeField` 입력**: 오전/오후 구획에 친 글자(「오」 — 한글 입력기 조합 포함)를 시스템 글과 먼저 맞춥니다. 브라우저와 상관없이 같은 동작입니다.
 
-### 조립 린트 · 검사
+### Lint & checks
 
 새 린트 규칙과 검사를 앱으로 내보냅니다. 앱에서 새 빨강이 날 수 있고, 메시지마다 대신 쓸 kui 이름이 있습니다. `eslint-disable`은 효과가 없고(noInlineConfig), 꼭 넘길 자리는 `kui-allow 규칙: 이유` 하나로 적습니다.
 
@@ -451,7 +451,7 @@ Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에�
 
 출시 2026-12-03 · 수 버전(고침)
 
-### 고침
+### Fixes
 
 - **`DateField` · `TimeField` · `DateRange` 첫 그림**: 서버와 브라우저의 ICU 버전이 달라도 hydration 오류(React #418)가 나지 않습니다. CLDR 49(ICU 79 — Homebrew Node 26 등)가 한국어 숫자 날짜를 `2026/11/25`로 바꿔, 서버 HTML과 브라우저(CLDR 48)의 첫 그림이 달랐습니다.
 - **구획 사이 글**: 런타임 ICU에 맡기지 않습니다. 날짜는 점 하나(`2026.11.25`), 시각은 `오전 9:05`이고 겉모양은 그대로입니다.
@@ -466,7 +466,7 @@ Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에�
 
 출시 2026-12-03 · 수 버전(고침)
 
-### 고침
+### Fixes
 
 - **`DateField` · `TimeField` · `DateRange` 첫 그림**: 서버와 브라우저의 ICU 버전이 달라도 hydration 오류(React #418)가 나지 않습니다. CLDR 49(ICU 79 — Homebrew Node 26 등)가 한국어 숫자 날짜를 `2026/11/25`로 바꿔, 서버 HTML과 브라우저(CLDR 48)의 첫 그림이 달랐습니다.
 - **구획 사이 글**: 런타임 ICU에 맡기지 않습니다. 날짜는 점 하나(`2026.11.25`), 시각은 `오전 9:05`이고 겉모양은 그대로입니다.
@@ -481,9 +481,9 @@ Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에�
 
 출시 2026-12-02 · 부 버전(기능) — 0.x에서는 부 버전이 호환되지 않는 변경을 담을 수 있음
 
-### 새 기능
+### Features
 
-#### 컴포넌트
+#### Components
 
 - **`Photo` · `AspectRatio` · `Gallery` `ratio`**: `2:3` · `3:4` · `4:3` · `16:9`를 더했습니다. 상품 사진은 지금처럼 `1:1` · `4:5`입니다.
 - **`Photo placeholder="tone"`**: 사진이 없거나 받지 못하면 시드 색 칸을 그립니다. `seed`(같은 시드는 늘 같은 색 — 없으면 `cover.title` → `alt`)로 색 여섯 가운데 하나를 고르고, `cover={{ title, sub }}`로 표지 글을 얹습니다.
@@ -496,7 +496,7 @@ Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에�
 - **`Rail controls="sides"`**: 이전 · 다음 버튼을 리스트 양 끝 위에 겹쳐 둡니다(`Gallery` 화살표와 같은 모양). 끝에 닿은 방향의 버튼은 감추고, 키보드 포커스가 닿으면 보입니다. Tab 순서는 이전 → 다음 → 리스트입니다.
 - **`Drawer placement="top"`**: 헤더에서 내려오는 검색 드로어입니다. 너비 100% · 높이는 내용만큼(85dvh까지) · 아래 radius만 둥글게 합니다. 안에 `autoFocus` 입력 칸이 있으면 그 칸이 처음 포커스를 받고, `size`는 쓰지 않습니다.
 
-#### 토큰 · 테마
+#### Tokens & themes
 
 - **자리표시 색 역할**: `--placeholder-1` … `--placeholder-6` · `--placeholder-n-foreground`를 더했습니다. 프리셋 테마와 `createTheme`으로 생성한 테마 모두 라이트 · 다크에서 같은 값입니다.
 
@@ -508,7 +508,7 @@ Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에�
 
 출시 2026-12-02 · 수 버전(고침)
 
-### 고침
+### Fixes
 
 - **`data-slot` 우선순위**: 호출하는 코드가 넘긴 `data-slot`이 컴포넌트 자체 이름보다 앞섭니다. 예를 들어 `CommandResult`의 다시 시도 버튼은 `command-retry`, `ConfirmDialog`의 이름 입력 칸은 `confirm-type`으로 남습니다(전에는 `retry-button` · `field`로 덮였습니다). 모든 컴포넌트가 같습니다.
 - **`RadioGroup` · `Checkbox` · `Switch`**: 보기 행 전체가 누르는 영역입니다(전에는 글 너비만). 겉모양은 그대로입니다.
@@ -527,19 +527,19 @@ Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에�
 
 출시 2026-12-01 · 첫 버전
 
-### 새 기능
+### Features
 
-#### 컴포넌트
+#### Components
 
 - **컴포넌트 페이지 125개**: 원자 · 분자 · 유기체 · 템플릿 · 페이지 층으로 나눈 컴포넌트입니다.
 - **진입점**: `kriedombu-ui` · `kriedombu-ui/next` · `kriedombu-ui/app` · `kriedombu-ui/app/next` · `kriedombu-ui/theme`입니다.
 
-#### 토큰 · 테마
+#### Tokens & themes
 
 - **토큰**: DTCG 형식으로 싣습니다.
 - **프리셋 테마 둘**: 대런 웹 · 대런 어드민입니다.
 
-#### 명령 · 에이전트
+#### Commands & agents
 
 - **`kriedombu-ui copies` · `kriedombu-ui theme`**: 명령 둘을 싣습니다.
 

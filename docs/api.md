@@ -1,12 +1,12 @@
 # API
 
-- [진입점](#진입점)
-- [명령](#명령)
-- [보조 이름](#보조-이름)
+- [진입점](#entry-points)
+- [명령](#commands)
+- [보조 이름](#additional-exports)
 
-컴포넌트마다의 속성은 데모 앱의 `/parts/<컴포넌트>`와 [컴포넌트 매니페스트](./ai-agents.md#컴포넌트-매니페스트)에 있습니다.
+컴포넌트마다의 속성은 데모 앱의 `/parts/<컴포넌트>`와 [컴포넌트 매니페스트](./ai-agents.md#component-manifest)에 있습니다.
 
-## 진입점
+## Entry points
 
 | 진입점 | 무엇 |
 | --- | --- |
@@ -24,7 +24,7 @@
 
 표시 단계 토큰(`--kui-display-7`, `8`, `9`)은 히어로, 배너, 큰 제목에만 씁니다.
 
-## 명령
+## Commands
 
 ### `kriedombu-ui theme`
 
@@ -41,20 +41,20 @@
 | `--root 선택자` | `<html>`에 맞는 뿌리 선택자 아래에 씀. `:root`나 `html`로 시작하는 겹 하나. `--name`과 함께 쓰지 않음 |
 | `--extra 이름=값` | 역할 밖 앱 값을 같은 블록에 넣음. 모드 하나만이면 `이름.dark=값`. 역할 이름과 `kui-`는 안 됨 |
 
-### 그 밖의 명령
+### Other commands
 
 | 명령 | 무엇 |
 | --- | --- |
 | `kriedombu-ui copies [앱 폴더]` | Context나 저장소를 나눠 갖는 패키지(kriedombu-ui, HeroUI, React 등)가 앱에 하나씩인지 셉니다. 둘 이상이면 1과 이름, 버전, 자리를 냅니다 |
-| `kriedombu-ui check [폴더, 파일…]` | [조립 검사](./checks.md#조립-검사). `--max-allow n`이면 탈출이 n건을 넘을 때 1 |
-| `kriedombu-ui render <주소…>` | [렌더 검사](./checks.md#렌더-검사). `--max-primary n`, `--allow "바깥 › 안쪽"`, `--no-font`, `--font 이름`, `--setup 모듈` |
-| `kriedombu-ui hook lint`, `hook stop` | [Claude Code 훅](./ai-agents.md#claude-code-훅)의 몸. 표준 입력의 JSON을 읽고, 걸리면 종료 코드 2와 표준 오류 |
+| `kriedombu-ui check [폴더, 파일…]` | [조립 검사](./checks.md#composition-check). `--max-allow n`이면 탈출이 n건을 넘을 때 1 |
+| `kriedombu-ui render <주소…>` | [렌더 검사](./checks.md#render-check). `--max-primary n`, `--allow "바깥 › 안쪽"`, `--no-font`, `--font 이름`, `--setup 모듈` |
+| `kriedombu-ui hook lint`, `hook stop` | [Claude Code 훅](./ai-agents.md#claude-code-hooks)의 몸. 표준 입력의 JSON을 읽고, 걸리면 종료 코드 2와 표준 오류 |
 
-## 보조 이름
+## Additional exports
 
-문서와 컴포넌트 사용법에 나오지 않지만 앱이 써도 되는 이름입니다. [버전 약속](./support.md#버전-약속)을 똑같이 지킵니다.
+문서와 컴포넌트 사용법에 나오지 않지만 앱이 써도 되는 이름입니다. [버전 약속](./support.md#versioning)을 똑같이 지킵니다.
 
-### `kriedombu-ui` — 셸과 내비게이션
+### `kriedombu-ui` — Shell and navigation
 
 | 이름 | 무엇 |
 | --- | --- |
@@ -63,7 +63,7 @@
 | `useCrumbLast` | `SetCrumb`이 정한 breadcrumb 마지막 항목의 글 |
 | `useNavBusy` | 값이 참인 동안 내비게이션 진행 바가 돎 |
 
-### `kriedombu-ui` — 컴포넌트 조각
+### `kriedombu-ui` — Component parts
 
 | 이름 | 무엇 |
 | --- | --- |
@@ -75,7 +75,7 @@
 | `HiddenValue` | `EditableSection` 비밀번호 섹션의 보기(가린 글 한 줄) |
 | `StableLabel` | 나올 수 있는 글을 겹쳐 너비를 가장 긴 글로 — 글이 바뀌어도 너비가 그대로 |
 
-### `kriedombu-ui` — 훅
+### `kriedombu-ui` — Hooks
 
 | 이름 | 무엇 |
 | --- | --- |
@@ -85,19 +85,19 @@
 | `useTimeZone` | `NextRouter`에 준 시간대 |
 | `useWidth` | 요소 너비(px). 첫 렌더에서는 0 |
 
-### `kriedombu-ui` — 함수와 값
+### `kriedombu-ui` — Functions and values
 
 | 이름 | 무엇 |
 | --- | --- |
 | `anyDirty`, `requestLeave`, `leaveTo` | 바뀐 폼이 있나, 떠나기 전에 묻기, 앱 안 이동(`LeaveGuard`와 같은 저장소) |
 | `createThemeScript` | `ThemeScript`가 머리에 넣는 글. CSP에 이 글의 해시를 넣을 때 |
-| `dateText`, `dateRangeText`, `dateTimeText`, `timeText` | 날짜와 시각 글 — [아래](#날짜와-시각-글) |
+| `dateText`, `dateRangeText`, `dateTimeText`, `timeText` | 날짜와 시각 글 — [아래](#date-and-time-text) |
 | `clipText`, `firstGrapheme` | 그래핌 n개까지 + 「…」, 첫 그래핌 |
 | `fitQuantity`, `parseAmount`, `formatBytes` | 수량을 단위에 맞춤, 금액 글을 수로, 「1.2MB」 |
 | `pageWindow` | `Pagination`이 보일 번호 |
 | `BANK_OTHER` | `BankField` 「기타(직접 입력)」의 값 |
 
-#### 날짜와 시각 글
+#### Date and time text
 
 | 부름 | 결과 |
 | --- | --- |

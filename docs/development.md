@@ -1,4 +1,4 @@
-# 이 레포에서 개발
+# Developing this repo
 
 레포(https://github.com/Kriedombu/kriedombu-ui — 비공개)에만 있는 내용입니다. 패키지 파일(tarball)에는 데모 앱과 문서가 들지 않습니다.
 
@@ -16,7 +16,7 @@ pnpm gate         # 정적 검사, 검토 빌드, 패키지 앱, 브라우저 �
 pnpm exec playwright install chromium firefox webkit
 ```
 
-## 더 볼 곳
+## More references
 
 | 무엇 | 자리 |
 | --- | --- |

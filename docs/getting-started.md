@@ -1,14 +1,14 @@
-# 시작하기
+# Getting started
 
 새 Next 앱에 kriedombu-ui를 붙이는 순서입니다. 아래 다섯 단계가 전부입니다.
 
-1. [설치](#1-설치)
+1. [설치](#1-install)
 2. [PostCSS](#2-postcss)
-3. [중복 설치 막기](#3-중복-설치-막기)
-4. [앱 CSS](#4-앱-css)
-5. [루트 레이아웃](#5-루트-레이아웃)
+3. [중복 설치 막기](#3-prevent-duplicate-installs)
+4. [앱 CSS](#4-app-css)
+5. [루트 레이아웃](#5-root-layout)
 
-## 요구 환경
+## Requirements
 
 피어 의존성은 테스트한 버전 그대로 맞춥니다. 다른 버전은 테스트하지 않았습니다.
 
@@ -24,7 +24,7 @@
 
 Node가 다른 버전이면 pnpm은 경고만 냅니다.
 
-## 1. 설치
+## 1. Install
 
 패키지, 피어 의존성 9개, 코드 예가 쓰는 아이콘과 글꼴, Tailwind PostCSS를 함께 설치합니다.
 
@@ -49,7 +49,7 @@ const config = { plugins: { "@tailwindcss/postcss": {} } }
 export default config
 ```
 
-## 3. 중복 설치 막기
+## 3. Prevent duplicate installs
 
 `react-aria-components`는 앱에 하나만 있어야 합니다. 둘이면 토스트와 포커스의 Context가 갈립니다.
 
@@ -61,9 +61,9 @@ overrides:
   "@adobe/react-spectrum": "3.47.5"
 ```
 
-하나씩인지는 `npx kriedombu-ui copies`로 확인합니다([명령](./api.md#명령)).
+하나씩인지는 `npx kriedombu-ui copies`로 확인합니다([명령](./api.md#commands)).
 
-## 4. 앱 CSS
+## 4. App CSS
 
 순서는 캐스케이드 레이어 → HeroUI(Tailwind 포함) → 패키지 → 테마입니다.
 
@@ -76,7 +76,7 @@ overrides:
 
 `tailwindcss`는 따로 import하지 않습니다. `@heroui/styles`가 이미 import하므로, 두 번 부르면 기본 스타일(preflight)이 한 번 더 들어갑니다(약 4KB).
 
-### 화면 높이와 고정 막대
+### Screen height and fixed bars
 
 화면 높이와 문서 끝 여백은 패키지가 정합니다. 앱 CSS에서 `--kui-screen-h`를 덮거나 `body`에 아래 여백을 두지 않습니다.
 
@@ -93,7 +93,7 @@ overrides:
 - `AdminFrame`의 옆 막대도 위 막대가 보이는 동안 그만큼 줄어, 아래 끝의 사용자 메뉴가 첫 화면 안에 있습니다. 옆 막대 끝이나 상단바에 포커스가 가도 문서가 밀리지 않습니다. 앱이 덧댈 것은 없습니다.
 - 틀 안(`main` 첫머리 등)에 둔 막대에는 적지 않습니다. 이미 틀 높이에 들어 있어서, 적으면 두 번 빠집니다.
 
-## 5. 루트 레이아웃
+## 5. Root layout
 
 Next 루트 레이아웃에 테마, 라우터, 알림, 이탈 확인을 한 번씩 둡니다.
 
@@ -127,17 +127,17 @@ const THEME = { storageKey: "my-theme", colors: { light: "#ffffff", dark: "#1214
 </html>
 ```
 
-### `<html>` 속성
+### `<html>` attributes
 
 - `data-density`: 앱의 기본 밀도(`compact`, `regular`, `roomy`)
 - `data-radius`: 앱의 기본 모서리(`base`, `up`)
 
-### 테마
+### Theme
 
 `ThemeScript`와 `ThemeConfigProvider`에는 같은 설정을 줍니다.
 그래야 모드 버튼(`ThemeToggle`, `ThemeMenu`, `useTheme`)이 같은 저장 이름을 쓰고, `ThemeSync`가 다른 탭과 기기 설정의 모드를 맞춥니다.
 
-### 앱에 하나씩 두는 것
+### One per app
 
 | 컴포넌트 | 없으면 |
 | --- | --- |
@@ -148,7 +148,7 @@ const THEME = { storageKey: "my-theme", colors: { light: "#ffffff", dark: "#1214
 `NavProgress`는 지금 주소(`currentKey` — `usePathname`, `useSearchParams`)를 받으므로 클라이언트 컴포넌트에 한 번 둡니다.
 `useSearchParams`를 읽는 그 컴포넌트만 `Suspense` 경계로 감쌉니다. 정적으로 미리 그리는 경로에서 경계가 없으면 `next build`가 실패합니다.
 
-### 글꼴 Pretendard
+### Font: Pretendard
 
 앱이 `next/font/local`로 싣습니다.
 
@@ -157,7 +157,7 @@ const THEME = { storageKey: "my-theme", colors: { light: "#ffffff", dark: "#1214
 - `preload`는 기본이 참이고, `adjustFontFallback`은 기본이 Arial입니다(글꼴이 오기 전 대체 글꼴의 크기를 맞춰 글이 밀리지 않게 함).
 - 가변 글꼴 파일 하나가 약 2MB입니다. 첫 화면 무게가 걸리면 `preload: false`로 두거나, `pretendard`의 dynamic-subset CSS를 import합니다(쓰는 글자 범위만 받음, 미리 받기와 크기 맞춤은 없음).
 
-## 다음
+## Next steps
 
 - [컴포넌트 조립](./composition.md)
 - [템플릿 선택](./templates.md)
