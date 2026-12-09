@@ -16,7 +16,7 @@
 | `kriedombu-ui/theme` | 시드 색 하나로 테마를 만드는 함수, 프리셋 테마 값 |
 | `kriedombu-ui/styles.css` | 패키지 CSS |
 | `kriedombu-ui/layers.css` | 캐스케이드 레이어 순서 |
-| `kriedombu-ui/theme/*.css` | 프리셋 테마 — `darren-web`(웹), `darren-admin`(어드민) |
+| `kriedombu-ui/theme/*.css` | 프리셋 테마 — `darren-web`(웹 — 사용자가 보는 화면), `darren-admin`(어드민 — 관리자가 보는 화면) |
 | `kriedombu-ui/tokens.json` | 크기, 간격, radius, 모션, 표시 단계 토큰(DTCG 2025.10) |
 | `kriedombu-ui/eslint` | 조립 린트 — flat config `kuiLint`, 플러그인 `kuiPlugin` |
 | `kriedombu-ui/testing` | 렌더 검사 도우미 `checkRender` |
@@ -135,5 +135,5 @@
 | 이름 | 무엇 |
 | --- | --- |
 | `measure` | 역할 한 세트의 대비와 면 구분(패널과 페이지 배경의 색 거리)을 재어 어색한 곳을 모음(`createTheme`가 쓰는 검사) |
-| `darrenWeb`, `darrenAdmin` | 프리셋 테마 값(웹, 어드민). CSS는 `kriedombu-ui/theme/*.css` |
+| `darrenWeb`, `darrenAdmin` | 프리셋 테마 값(웹 — 사용자가 보는 화면, 어드민 — 관리자가 보는 화면). CSS는 `kriedombu-ui/theme/*.css` |
 | `SEEDS` | 테스트와 데모에 쓰는 시드 15종 |

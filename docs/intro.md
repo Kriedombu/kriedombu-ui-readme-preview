@@ -1,6 +1,6 @@
 # 소개
 
-kriedombu-ui는 웹과 어드민이 함께 쓰는 React 디자인 시스템 패키지입니다.
+kriedombu-ui는 웹(사용자가 보는 화면)과 어드민(관리자가 보는 화면)이 함께 쓰는 React 디자인 시스템 패키지입니다.
 컴포넌트, 페이지 틀, 토큰(DTCG), 테마, 조립 린트, 렌더 검사를 한 패키지로 냅니다.
 React 19, HeroUI 3, react-aria, Tailwind 4 위에서 동작합니다.
 
