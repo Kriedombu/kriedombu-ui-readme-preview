@@ -1,6 +1,6 @@
 # Developing this repo
 
-레포(https://github.com/Kriedombu/kriedombu-ui — 비공개)에만 있는 내용입니다. 패키지 파일(tarball)에는 데모 앱과 문서가 들지 않습니다.
+레포(https://github.com/Kriedombu/kriedombu-ui — 비공개, 읽기 권한이 필요합니다)에만 있는 내용입니다. 패키지 파일(tarball)에는 데모 앱과 문서가 들지 않습니다.
 
 레포에는 데모 앱(컴포넌트 목록 `/`, 가이드 `/guide`)과 게이트가 함께 있습니다.
 
@@ -20,7 +20,7 @@ pnpm exec playwright install chromium firefox webkit
 
 | 무엇 | 자리 |
 | --- | --- |
-| 레포 규칙 | [CLAUDE.md](https://github.com/Kriedombu/kriedombu-ui/blob/master/CLAUDE.md) |
-| 컴포넌트 명세 | [docs/명세/](https://github.com/Kriedombu/kriedombu-ui/tree/master/docs/명세) |
-| 결정 기록 | [docs/decisions.md](https://github.com/Kriedombu/kriedombu-ui/blob/master/docs/decisions.md) |
+| 레포 규칙 | 레포의 `CLAUDE.md` |
+| 컴포넌트 명세 | 레포의 `docs/명세/` |
+| 결정 기록 | 레포의 `docs/decisions.md` |
 | 컴포넌트 사용법, 토큰, 테마, 층 설명 | 데모 앱의 `/guide`, `/parts/<컴포넌트>` |

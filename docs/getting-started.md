@@ -59,7 +59,7 @@ export default config
 
 `react-aria-components`는 앱에 하나만 있어야 합니다. 둘이면 토스트와 포커스의 Context가 갈립니다.
 
-새로 설치하면 `@heroui/react` 3.2.6 → `@adobe/react-spectrum` 3.47.7 경로로 `react-aria-components` 1.22.1이 하나 더 설치됩니다.
+새로 설치하면 `@heroui/react` 3.2.6 → `@adobe/react-spectrum`의 새 판을 거쳐 더 새 `react-aria-components`가 하나 더 설치됩니다(2026-12-12 확인: `@adobe/react-spectrum` 3.47.8 → `react-aria-components` 1.23.0).
 `pnpm-workspace.yaml`에 아래를 적은 뒤, `node_modules`를 지우고 다시 설치합니다.
 
 ```yaml

@@ -2,7 +2,7 @@
 
 ## Accessibility
 
-WCAG 2.2 AA를 목표로 합니다. 컴포넌트마다 이렇게 잽니다.
+컴포넌트는 WCAG 2.2 AA 기준으로 시험합니다. 컴포넌트마다 아래를 재고, 0.7.0 출시 전 게이트에서 잰 항목의 위반은 0입니다.
 
 - axe 자동 검사(폭 360 · 1280, 라이트 · 다크)
 - 키보드 조작, 포커스
@@ -13,7 +13,7 @@ WCAG 2.2 AA를 목표로 합니다. 컴포넌트마다 이렇게 잽니다.
 - 렌더 검사
 - [화면 낭독기](#screen-readers) — NVDA · VoiceOver로 듣고 고침, 그 결함이 다시 생기지 않게 막는 검사
 
-적합성 선언이 아닙니다. 이 패키지로 만든 앱도 앱에서 따로 시험해야 합니다.
+외부 감사를 받지 않았고, 적합성 선언이 아닙니다. WCAG 적합성은 완성된 페이지 단위로 정하므로, 대체 글 · 페이지 제목 · 언어 · 앱이 바꾼 색처럼 앱이 정하는 기준은 앱에서 따로 시험합니다.
 
 ### Screen readers
 
@@ -62,7 +62,7 @@ Playwright로 세 엔진에서 시험합니다.
 
 ## Versioning
 
-버전 번호는 주.부.수(Semantic Versioning) 꼴입니다. 버전마다 바뀐 것은 [변경 기록](../CHANGELOG.md)과 [Releases](https://github.com/Kriedombu/kriedombu-ui-readme-preview/releases)에 있습니다.
+버전 번호는 주.부.수(Semantic Versioning) 꼴입니다. 버전마다 바뀐 것은 [변경 기록](../CHANGELOG.md)에 있습니다. 이 저장소의 [Releases](https://github.com/Kriedombu/kriedombu-ui-readme-preview/releases)는 같은 내용을 남긴 기록용 사본이고, 패키지 파일은 들어 있지 않습니다.
 
 지금은 0.x입니다. SemVer는 0.x의 공개 API를 안정됐다고 보지 않으므로, 호환은 아래 이 프로젝트의 약속이 정합니다.
 

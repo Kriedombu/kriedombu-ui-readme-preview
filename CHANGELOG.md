@@ -67,7 +67,7 @@
 - `ComboBox`가 포커스에 열린다고 기대하던 시험은 ↓ 키나 누름으로 엽니다.
 - `ProductCard` 배지를 자식 순서로 찾던 시험은 배지 글이나 역할로 찾습니다.
 
-**전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.6.1...v0.7.0
+**전체 변경 기록(kriedombu-ui 저장소 읽기 권한 필요):** https://github.com/Kriedombu/kriedombu-ui/compare/v0.6.1...v0.7.0
 
 ## [0.6.1](https://github.com/Kriedombu/kriedombu-ui-readme-preview/releases/tag/v0.6.1) — 2026-12-09
 
@@ -80,7 +80,7 @@
 - **`DataTable`**: 좁은 폭 리스트 꼴의 값 칸 · 제목 칸에서 `CellText`(16rem) · `CellLink`(18rem)가 칸보다 넓으면 칸 밖으로 넘쳤습니다. 이제 칸 안에서 말줄임합니다.
 - **`Truncate`**: `maxWidth` 값이 CSS 변수 `--kui-truncate-max`로 넘어갑니다. 리스트 꼴에서만 `min(최대, 100%)`로 묶고, 표 칸 · 격자 열은 고정 최대 폭 그대로라 열이 글 전체 폭으로 늘지 않습니다.
 
-**전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.6.0...v0.6.1
+**전체 변경 기록(kriedombu-ui 저장소 읽기 권한 필요):** https://github.com/Kriedombu/kriedombu-ui/compare/v0.6.0...v0.6.1
 
 ## [0.6.0](https://github.com/Kriedombu/kriedombu-ui-readme-preview/releases/tag/v0.6.0) — 2026-12-08
 
@@ -207,7 +207,7 @@ hero={{ title: "…", text: "자리표시 — 보조 설명 문장." }}
 hero={{ eyebrow: "자리표시", title: "…", text: "보조 설명 문장." }}
 ```
 
-**전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.5.1...v0.6.0
+**전체 변경 기록(kriedombu-ui 저장소 읽기 권한 필요):** https://github.com/Kriedombu/kriedombu-ui/compare/v0.5.1...v0.6.0
 
 ## [0.5.1](https://github.com/Kriedombu/kriedombu-ui-readme-preview/releases/tag/v0.5.1) — 2026-12-08
 
@@ -232,7 +232,7 @@ hero={{ eyebrow: "자리표시", title: "…", text: "보조 설명 문장." }}
 - **새 규칙 `no-hand-meter`**: 낮은 둥근 막대(`overflow-hidden` + `rounded-full` + `h-px` … `h-3`) 안 자식의 `style` 폭(식 · 100% 아닌 %)이나 `transform`(scaleX · translateX 식)으로 만든 진행 막대를 잡습니다. 양 · 한도는 `Meter`, 일의 진행은 `ProgressBar`를 씁니다. 매니페스트 `Meter` · `ProgressBar`의 `replaces.hand`에 「막대」를 더했습니다.
 - **새 규칙 `no-hand-overlap`**: `absolute` + 음수 위치(`-top-N` · `-left-N` · `-right-N` · `-bottom-N` · `-inset-N` · `-start/-end-N` · `-translate-x/y-N` · `top-[-…]`)를 준 요소가 `Photo`나 이름이 `Photo`로 끝나는 컴포넌트를 감싸면 잡습니다. 그림은 판 안(`Panel` 안 `Row` 칸)에 둡니다. 가운데 맞춤 `-translate-x/y-1/2`와 그림 없는 겹침(배지)은 잡지 않습니다.
 
-**전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.5.0...v0.5.1
+**전체 변경 기록(kriedombu-ui 저장소 읽기 권한 필요):** https://github.com/Kriedombu/kriedombu-ui/compare/v0.5.0...v0.5.1
 
 ## [0.5.0](https://github.com/Kriedombu/kriedombu-ui-readme-preview/releases/tag/v0.5.0) — 2026-12-07
 
@@ -362,7 +362,7 @@ hero={{ eyebrow: "자리표시", title: "…", text: "보조 설명 문장." }}
 - 손수 그리던 상세 머리(상태 변경 메뉴 · 삭제 · 역할 변경 · 비활성화)는 `DetailPage`의 `header` · `secondaryActions`로 옮깁니다. 확인 창은 앱이 `ConfirmDialog isOpen` · `returnFocus`로 엽니다.
 - `kui-allow no-page-skeleton`(띠 안 `Container`) · `kui-allow no-arbitrary-width`(히어로 글 칸 · 그림 칸 퍼센트 너비)로 그리던 전체 폭 띠 · 히어로는 `hero` · `header.band`로 옮깁니다. 앱 색 변수(`--band` 등)로 칠하던 띠 바탕은 없앱니다.
 
-**전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.4.1...v0.5.0
+**전체 변경 기록(kriedombu-ui 저장소 읽기 권한 필요):** https://github.com/Kriedombu/kriedombu-ui/compare/v0.4.1...v0.5.0
 
 ## [0.4.1](https://github.com/Kriedombu/kriedombu-ui-readme-preview/releases/tag/v0.4.1) — 2026-12-07
 
@@ -385,7 +385,7 @@ Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에�
 - **next build 실패 기록**: 실패하면 전체 출력을 임시 폴더 `kriedombu-ui/next-build-<폴더 해시>.log`에 남기고 그 경로를 실패 줄에 적습니다.
 - **앱 우회 정리**: Stop 명령에서 `CLAUDE_PROJECT_DIR`을 `process.cwd()`로 바꿔 넘기던 우회는 없애도 됩니다(README의 훅 설정 그대로).
 
-**전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.4.0...v0.4.1
+**전체 변경 기록(kriedombu-ui 저장소 읽기 권한 필요):** https://github.com/Kriedombu/kriedombu-ui/compare/v0.4.0...v0.4.1
 
 ## [0.4.0](https://github.com/Kriedombu/kriedombu-ui-readme-preview/releases/tag/v0.4.0) — 2026-12-07
 
@@ -432,7 +432,7 @@ Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에�
 - **렌더 검사 ⑥ 상위 이동 둘**: 보이는 현재 위치(브레드크럼)와 머리 상위 링크가 함께 있으면 위반입니다.
 - **렌더 검사 주 버튼 세기**: `kriedombu-ui/testing` `checkRender` · `kriedombu-ui render` · `hook stop`이 스크롤 칸이 잘라 낸 주 버튼을 세지 않습니다. `Rail itemSize="full"` 배너처럼 칸을 모두 DOM에 두는 컴포넌트에서 화면에 보이는 장의 주 버튼만 셉니다(일부라도 보이면 셈). 문서를 내려야 보이는 버튼은 그대로 셉니다. Rail 배너 때문에 알려진 위반 목록에 넣은 줄은 없애도 됩니다.
 
-**전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.3.0...v0.4.0
+**전체 변경 기록(kriedombu-ui 저장소 읽기 권한 필요):** https://github.com/Kriedombu/kriedombu-ui/compare/v0.3.0...v0.4.0
 
 ## [0.3.0](https://github.com/Kriedombu/kriedombu-ui-readme-preview/releases/tag/v0.3.0) — 2026-12-05
 
@@ -510,7 +510,7 @@ Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에�
 - **`kriedombu-ui/testing` `checkRender(page, options)`**: 그려진 페이지에서 표면 안 표면 0 · 주 동작(primary) 한 자리에 2개까지(열린 대화 창은 따로) · 표면 모서리 값 한 가지 · Pretendard를 불러왔고 body 첫 글꼴인지를 봅니다. Playwright의 Page · Frame을 그대로 받습니다.
 - **표면 겹침 허용 짝**: 목록 하나(`NESTING_ALLOWED_PAIRS` — 지금 0)를 렌더 검사(`checkRender`)와 매니페스트 `allowedIn`이 함께 읽습니다.
 
-**전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.2.1...v0.3.0
+**전체 변경 기록(kriedombu-ui 저장소 읽기 권한 필요):** https://github.com/Kriedombu/kriedombu-ui/compare/v0.2.1...v0.3.0
 
 ## [0.1.2](https://github.com/Kriedombu/kriedombu-ui-readme-preview/releases/tag/v0.1.2) — 2026-12-03
 
@@ -525,7 +525,7 @@ Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에�
 - **`timeText`**: ICU 없이 같은 글(`오전 9:05`)을 만듭니다.
 - **테스트한 Node**: 26.13.1로 올렸습니다(engines `>=26.13.1 <27`). Node 24는 이 버전부터 테스트하지 않으며, 버전이 다르면 pnpm은 경고만 냅니다.
 
-**전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.1.1...v0.1.2
+**전체 변경 기록(kriedombu-ui 저장소 읽기 권한 필요):** https://github.com/Kriedombu/kriedombu-ui/compare/v0.1.1...v0.1.2
 
 ## [0.2.1](https://github.com/Kriedombu/kriedombu-ui-readme-preview/releases/tag/v0.2.1) — 2026-12-03
 
@@ -540,7 +540,7 @@ Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에�
 - **`timeText`**: ICU 없이 같은 글(`오전 9:05`)을 만듭니다.
 - **테스트한 Node**: 26.13.1로 올렸습니다(engines `>=26.13.1 <27`). Node 24는 이 버전부터 테스트하지 않으며, 버전이 다르면 pnpm은 경고만 냅니다.
 
-**전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.2.0...v0.2.1
+**전체 변경 기록(kriedombu-ui 저장소 읽기 권한 필요):** https://github.com/Kriedombu/kriedombu-ui/compare/v0.2.0...v0.2.1
 
 ## [0.2.0](https://github.com/Kriedombu/kriedombu-ui-readme-preview/releases/tag/v0.2.0) — 2026-12-02
 
@@ -567,7 +567,7 @@ Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에�
 
 - **자리표시 색 역할**: `--placeholder-1` … `--placeholder-6` · `--placeholder-n-foreground`를 더했습니다. 프리셋 테마와 `createTheme`으로 생성한 테마 모두 라이트 · 다크에서 같은 값입니다.
 
-**전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.1.1...v0.2.0
+**전체 변경 기록(kriedombu-ui 저장소 읽기 권한 필요):** https://github.com/Kriedombu/kriedombu-ui/compare/v0.1.1...v0.2.0
 
 ## [0.1.1](https://github.com/Kriedombu/kriedombu-ui-readme-preview/releases/tag/v0.1.1) — 2026-12-02
 
@@ -586,7 +586,7 @@ Claude Code 훅(`hook lint` · `hook stop`)이 맥 한글 폴더 아래 앱에�
 - **`BackForwardRefresh` 해시 링크**: 메인 스레드가 밀린 때 해시 링크를 누르면 서버에서 다시 받으며 해시가 사라지던 결함을 고쳤습니다.
 - **README 용어**: 설명 글을 업계 용어(시드 색 · 프리셋 테마 · 루트 레이아웃 · 캐스케이드 레이어 · 피어 의존성 · 버전 올리기 등)로 바꿨습니다. 코드 예 · 이름 · 동작은 그대로입니다.
 
-**전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.1.0...v0.1.1
+**전체 변경 기록(kriedombu-ui 저장소 읽기 권한 필요):** https://github.com/Kriedombu/kriedombu-ui/compare/v0.1.0...v0.1.1
 
 ## [0.1.0](https://github.com/Kriedombu/kriedombu-ui-readme-preview/releases/tag/v0.1.0) — 2026-12-01
 

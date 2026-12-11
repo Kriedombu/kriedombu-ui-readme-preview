@@ -23,7 +23,7 @@ React 19, HeroUI 3, react-aria, Tailwind 4 위에서 동작합니다.
 | 값 | Radix Themes |
 | 쓰는 규칙 | Carbon |
 | 동작 | WAI-ARIA APG |
-| 접근성 | WCAG 2.2 AA(목표) |
+| 접근성 | WCAG 2.2 AA — 컴포넌트마다 시험([적합성 선언 아님](./support.md#accessibility)) |
 | 토큰 형식 | DTCG 2025.10 |
 
 ### 3. Rules are enforced in code

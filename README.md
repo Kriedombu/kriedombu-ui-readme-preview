@@ -2,9 +2,7 @@
 
 **디자인 규칙을 정해 두는 데서 끝나지 않고, 코드로 지키게 하는 React 디자인 시스템입니다.**
 
-[![gate](https://github.com/Kriedombu/kriedombu-ui/actions/workflows/gate.yml/badge.svg)](https://github.com/Kriedombu/kriedombu-ui/actions/workflows/gate.yml)
-[![version v0.7.0](https://img.shields.io/badge/version-v0.7.0-2f6feb)](https://github.com/Kriedombu/kriedombu-ui-readme-preview/releases)
-[![license MIT](https://img.shields.io/badge/license-MIT-3fa34d)](./LICENSE)
+[![version v0.7.0](https://img.shields.io/badge/version-v0.7.0-2f6feb)](./CHANGELOG.md)
 
 [![WCAG 2.2 AA](https://img.shields.io/badge/WCAG%202.2-AA-6f42c1)](./docs/support.md#accessibility)
 [![React 19 · HeroUI 3 · Tailwind 4 · Next.js 16 (optional)](https://img.shields.io/badge/React%2019%20%C2%B7%20HeroUI%203%20%C2%B7%20Tailwind%204-Next.js%2016%20%28optional%29-087ea4?logo=react&logoColor=white)](./docs/getting-started.md#requirements)
