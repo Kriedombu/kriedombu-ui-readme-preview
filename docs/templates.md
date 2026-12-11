@@ -48,6 +48,8 @@
 | `DocumentPage` | `/golden/document-page` | `kriedombu-ui/dist/golden/document-page.tsx` | `/screens/admin/review/1` |
 | `FocusPage` | `/golden/focus-page` | `kriedombu-ui/dist/golden/focus-page.tsx` | `/screens/login` |
 
+셸 틀은 패키지 파일이 따로 있고, 데모 앱에서는 그 셸을 쓰는 첫 페이지 틀의 황금 페이지에서 함께 보입니다(예: `SiteFrame` → `/golden/list-page`).
+
 ## What frames decide
 
 - 영역 이름은 틀이 닫았습니다. 폭과 간격은 열거형만 받습니다.

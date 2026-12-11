@@ -7,7 +7,7 @@
 [![license MIT](https://img.shields.io/badge/license-MIT-3fa34d)](./LICENSE)
 
 [![WCAG 2.2 AA](https://img.shields.io/badge/WCAG%202.2-AA-6f42c1)](./docs/support.md#accessibility)
-[![React 19 · Next 16 · HeroUI 3 · Tailwind 4](https://img.shields.io/badge/React%2019%20%C2%B7%20Next%2016-HeroUI%203%20%C2%B7%20Tailwind%204-087ea4?logo=react&logoColor=white)](./docs/getting-started.md#requirements)
+[![React 19 · HeroUI 3 · Tailwind 4 · Next.js 16 (optional)](https://img.shields.io/badge/React%2019%20%C2%B7%20HeroUI%203%20%C2%B7%20Tailwind%204-Next.js%2016%20%28optional%29-087ea4?logo=react&logoColor=white)](./docs/getting-started.md#requirements)
 [![tested chromium · firefox · webkit](https://img.shields.io/badge/tested-chromium%20%C2%B7%20firefox%20%C2%B7%20webkit-2d7d9a)](./docs/support.md#browsers)
 [![tokens W3C DTCG 2025.10](https://img.shields.io/badge/tokens-W3C%20DTCG%202025.10-e36209)](./docs/api.md#entry-points)
 [![AI agents manifest · lint · hooks](https://img.shields.io/badge/AI%20agents-manifest%20%C2%B7%20lint%20%C2%B7%20hooks-cc785c?logo=claude&logoColor=white)](./docs/ai-agents.md)
@@ -36,7 +36,7 @@
 
 ## Quick start
 
-패키지는 비공개 GitHub 레포의 버전 태그에서 받습니다. 그 레포를 읽을 수 있는 GitHub 계정이 필요합니다.
+패키지는 비공개 GitHub 레포의 버전 태그에서 받습니다. 그 레포를 읽을 수 있는 GitHub 계정이 필요하고, 권한이 없으면 레포 소유자(Kriedombu)에게 읽기 권한을 요청합니다.
 
 ```bash
 pnpm add kriedombu-ui@github:Kriedombu/kriedombu-ui#v0.7.0

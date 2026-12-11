@@ -20,24 +20,28 @@
 | HeroUI (`@heroui/react`, `@heroui/styles`) | 3.2.6 |
 | react-aria / react-aria-components | 3.52.1 / 1.21.1 |
 | Tailwind CSS, `@tailwindcss/postcss` | 4.3.3 |
+| Pretendard (글꼴, `pretendard`) | 1.3.9 |
 | 패키지 매니저 | pnpm 11 (이 레포는 11.24.0) |
 
 Node가 다른 버전이면 pnpm은 경고만 냅니다.
 
 ## 1. Install
 
-패키지, 피어 의존성 9개, 코드 예가 쓰는 아이콘과 글꼴, Tailwind PostCSS를 함께 설치합니다.
+패키지, 피어 의존성 9개(글꼴 `pretendard` 포함), 코드 예가 쓰는 아이콘, Tailwind PostCSS를 함께 설치합니다.
 
 ```bash
 pnpm add kriedombu-ui@github:Kriedombu/kriedombu-ui#v0.7.0 @heroui/react@3.2.6 @heroui/styles@3.2.6 react@19.2.8 react-dom@19.2.8 react-aria@3.52.1 react-aria-components@1.21.1 tailwindcss@4.3.3 next@16.5.0 lucide-react@1.48.0 pretendard@1.3.9
 pnpm add -D @tailwindcss/postcss@4.3.3
 ```
 
-- **패키지를 받는 곳:** 비공개 GitHub 레포의 버전 태그입니다. 태그 커밋에는 빌드된 패키지 파일만 들어 있습니다. 그 레포를 읽을 수 있는 GitHub 계정이 필요합니다.
+- **패키지를 받는 곳:** 비공개 GitHub 레포의 버전 태그입니다. 태그 커밋에는 빌드된 패키지 파일만 들어 있습니다. 그 레포를 읽을 수 있는 GitHub 계정이 필요합니다. 권한이 없으면 레포 소유자(Kriedombu)에게 읽기 권한을 요청합니다.
 - **tarball로 받을 때:** `kriedombu-ui` 자리에 파일 경로를 적습니다.
 - **`next`:** Next 앱에만 필요합니다.
-- **`lucide-react`, `pretendard`:** 아래 코드 예가 앱에서 직접 부르므로 앱에도 적습니다. pnpm은 앱이 적지 않은 패키지를 앱 코드에서 import하지 못합니다.
+- **`lucide-react`:** 아래 코드 예가 앱에서 직접 부르므로 앱에도 적습니다. pnpm은 앱이 적지 않은 패키지를 앱 코드에서 import하지 못합니다.
+- **`pretendard`:** 피어 의존성입니다. 앱이 `next/font/local`로 싣고([5. Root layout](#font-pretendard)), `kriedombu-ui check`가 1.3.9인지 봅니다.
 - 버전마다 바뀐 것은 [변경 기록](../CHANGELOG.md)에 있습니다.
+
+**확인:** `pnpm ls kriedombu-ui`에 `0.7.0`이 나옵니다.
 
 ## 2. PostCSS
 
@@ -48,6 +52,8 @@ const config = { plugins: { "@tailwindcss/postcss": {} } }
 
 export default config
 ```
+
+**확인:** `next dev`가 PostCSS 오류 없이 뜹니다.
 
 ## 3. Prevent duplicate installs
 
@@ -62,6 +68,8 @@ overrides:
 ```
 
 하나씩인지는 `npx kriedombu-ui copies`로 확인합니다([명령](./api.md#commands)).
+
+**확인:** `pnpm why react-aria-components`에 1.21.1 한 벌만 나옵니다.
 
 ## 4. App CSS
 
@@ -92,6 +100,8 @@ overrides:
 - `SiteFrame`의 `top` 띠는 틀이 스스로 적습니다.
 - `AdminFrame`의 옆 막대도 위 막대가 보이는 동안 그만큼 줄어, 아래 끝의 사용자 메뉴가 첫 화면 안에 있습니다. 옆 막대 끝이나 상단바에 포커스가 가도 문서가 밀리지 않습니다. 앱이 덧댈 것은 없습니다.
 - 틀 안(`main` 첫머리 등)에 둔 막대에는 적지 않습니다. 이미 틀 높이에 들어 있어서, 적으면 두 번 빠집니다.
+
+**확인:** `Button` 같은 컴포넌트가 테마 색과 모서리로 그려집니다. 맨 글자로만 보이면 위 import 순서를 다시 봅니다.
 
 ## 5. Root layout
 
@@ -158,6 +168,8 @@ const THEME = { storageKey: "my-theme", colors: { light: "#ffffff", dark: "#1214
 - 상수 이름을 `pretendard`로 둡니다. 렌더 검사가 불러온 글꼴 이름에서 `pretendard`를 찾는데, `next/font/local`은 상수 이름을 글꼴 이름으로 씁니다.
 - `preload`는 기본이 참이고, `adjustFontFallback`은 기본이 Arial입니다(글꼴이 오기 전 대체 글꼴의 크기를 맞춰 글이 밀리지 않게 함).
 - 가변 글꼴 파일 하나가 약 2MB입니다. 첫 화면 무게가 걸리면 `preload: false`로 두거나, `pretendard`의 dynamic-subset CSS를 import합니다(쓰는 글자 범위만 받음, 미리 받기와 크기 맞춤은 없음).
+
+**확인:** `npx kriedombu-ui check`가 0으로 끝나고(Pretendard 버전 포함), 앱을 띄운 뒤 `npx kriedombu-ui render http://localhost:3000/`가 글꼴까지 통과합니다.
 
 ## Next steps
 
