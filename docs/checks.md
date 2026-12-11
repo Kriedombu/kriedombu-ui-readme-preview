@@ -10,6 +10,14 @@
 
 에이전트가 고칠 때마다, 끝낼 때마다 이 셋을 자동으로 돌리는 방법은 [AI 에이전트](./ai-agents.md#claude-code-hooks)에 있습니다.
 
+조립 검사와 렌더 검사는 앱 폴더에서 이렇게 돌립니다. 둘째 줄은 띄운 앱의 주소들을, 셋째 줄은 로그인 뒤 화면을 잽니다.
+
+```bash
+npx kriedombu-ui check
+npx kriedombu-ui render http://localhost:3000/ http://localhost:3000/orders
+npx kriedombu-ui render http://localhost:3000/orders --setup scripts/render-login.mjs
+```
+
 ## Composition lint
 
 앱의 ESLint 9(flat config) 설정 끝에 붙입니다.
