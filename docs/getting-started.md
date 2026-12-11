@@ -29,7 +29,7 @@ Node가 다른 버전이면 pnpm은 경고만 냅니다.
 패키지, 피어 의존성 9개, 코드 예가 쓰는 아이콘과 글꼴, Tailwind PostCSS를 함께 설치합니다.
 
 ```bash
-pnpm add kriedombu-ui@github:Kriedombu/kriedombu-ui#v0.6.1 @heroui/react@3.2.6 @heroui/styles@3.2.6 react@19.2.8 react-dom@19.2.8 react-aria@3.52.1 react-aria-components@1.21.1 tailwindcss@4.3.3 next@16.5.0 lucide-react@1.48.0 pretendard@1.3.9
+pnpm add kriedombu-ui@github:Kriedombu/kriedombu-ui#v0.7.0 @heroui/react@3.2.6 @heroui/styles@3.2.6 react@19.2.8 react-dom@19.2.8 react-aria@3.52.1 react-aria-components@1.21.1 tailwindcss@4.3.3 next@16.5.0 lucide-react@1.48.0 pretendard@1.3.9
 pnpm add -D @tailwindcss/postcss@4.3.3
 ```
 
@@ -144,6 +144,8 @@ const THEME = { storageKey: "my-theme", colors: { light: "#ffffff", dark: "#1214
 | `Toaster` | `notify`의 알림이 뜨지 않습니다 |
 | `LeaveGuard` | `useLeaveGuard`의 이탈 확인 다이얼로그가 뜨지 않습니다. `NextRouter` 안이면 Next 라우터로 옮깁니다 |
 | `NavProgress` | `useNavBusy`가 아무것도 보이지 않습니다 |
+
+`NextRouter`는 고스트 클릭도 막습니다. 누름으로 창이 닫히거나 버튼이 사라진 뒤, 같은 더블클릭의 둘째 누름이 그 자리에 새로 온 다른 컨트롤을 누르지 않게 삼킵니다(같은 컨트롤의 더블클릭과 500ms 뒤 누름은 그대로).
 
 `NavProgress`는 지금 주소(`currentKey` — `usePathname`, `useSearchParams`)를 받으므로 클라이언트 컴포넌트에 한 번 둡니다.
 `useSearchParams`를 읽는 그 컴포넌트만 `Suspense` 경계로 감쌉니다. 정적으로 미리 그리는 경로에서 경계가 없으면 `next build`가 실패합니다.

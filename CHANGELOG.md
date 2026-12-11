@@ -2,6 +2,73 @@
 
 버전 번호는 주.부.수를 따릅니다. 0.x에서는 부 버전이 호환되지 않는 변경을 담을 수 있고, 그런 변경은 늘 「⚠️ Breaking changes」에 옮기는 법과 함께 적습니다.
 
+## [0.7.0](https://github.com/Kriedombu/kriedombu-ui-readme-preview/releases/tag/v0.7.0) — 2026-12-12
+
+화면 낭독기(NVDA 2026.3.2 · VoiceOver)로 컴포넌트 페이지를 끝까지 들어 보고 나온 결함을 고쳤습니다([Accessibility](./docs/support.md#screen-readers)). 그림이 바뀌는 곳은 읽기 전용 `ComboBox`와 주소 검색 칸 설명 글뿐입니다. 호환되지 않는 변경이 있습니다 — `Panel`의 기본 뿌리가 `section`에서 `div`로 바뀌고, `ComboBox`가 초점만으로 열리지 않습니다. 아래 「Migration」을 따릅니다.
+
+출시 2026-12-12 · 부 버전(기능) — 0.x에서는 부 버전이 호환되지 않는 변경을 담을 수 있음
+
+### ⚠️ Breaking changes
+
+- **`Panel` 기본 뿌리 `section` → `div`**: 제목 있는 판이 모두 구역(region) 랜드마크가 되어 랜드마크 목록이 길어지던 것을 줄였습니다. 판은 제목(heading)으로 찾습니다. `ActivityPanel`도 따르고, `PhotoManager`는 명세대로 `section`을 유지합니다.
+- **`ComboBox`는 초점만으로 목록을 열지 않음**: Tab으로 들어오면 닫힌 채이고 ↓ · Alt+↓로 엽니다. 칸을 누르면 모든 보기가 열립니다. 초점에 열린 목록이 바깥을 감춰 낭독기가 칸에 갇히던 것을 고쳤습니다.
+- **읽기 전용 `ComboBox`는 이름표와 값 글로 그림**: 낭독기가 읽기 전용 콤보를 「편집 가능」으로 읽었습니다. `name`을 주면 값은 숨은 입력으로 폼에 나갑니다. 그림이 바뀝니다.
+- **`SideNav` 뿌리 `aside` → `div`**: 안의 「주 메뉴」 `nav`가 랜드마크입니다.
+- **`CommandResultSlot`의 초점**: 초점을 옮길 때(`show(결과, { focus: true })`)만 `tabIndex={-1}`을 달고 초점이 떠나면 뗍니다. 앱이 이 자리에 직접 `focus()`를 부르던 곳은 바꿔야 합니다.
+- **`ProductCard` 배지 자리**: 배지를 둘 이상 넘기면 배지 자리 안에 감춘 요소(낭독 경계)가 섞입니다. 배지를 자식 순서로 찾던 시험은 고쳐야 합니다.
+
+### Features
+
+#### Templates
+
+- **본문 바로 가기**: `SiteFrame` · `AdminFrame`의 첫 초점에 「본문 바로 가기」 링크가 생깁니다. `#main`으로 가고, 초점 전에는 보이지 않습니다.
+
+#### Components
+
+- **차트 자료 표**: `Bars` · `AreaChart`가 그림 값을 감춘 자료 표로도 냅니다.
+- **`Meter` · `ProgressBar`**: 역할 · 값 · 이름을 막대에 둡니다.
+- **빈 값**: 「—」는 `EmptyValue`(「값 없음」)로 읽습니다.
+
+#### Tokens & themes
+
+- **화면 글(`copy`) 키 추가**: `select.invalid` · `filter.on` · `filter.off` · `table.selectColumn` · `file.retryOne` · `alert.kind` · `nav.skip`. 빼거나 바꾼 키는 없습니다.
+
+### Fixes
+
+- **보이는 띄어쓰기가 낭독에서 사라지지 않음**: 감춘 글 앞뒤에 공백을 두고(`.kui-sr-only`), 칸 사이에는 감춘 공백(`SrGap`)을 둡니다.
+- **「빈줄」로 읽던 자리**: 블록(표)을 싸는 감춤은 공백 없는 `.kui-sr-block`을 씁니다(`Bars` · `AreaChart` 감춘 자료 표 앞뒤 · `Banner` 제목과 설명 사이). 탭이 모두 막힌 `Tabs`의 빈 판에는 초점이 서지 않습니다.
+- **붙여 읽던 글**: NVDA가 나란히 선 글을 「재고 있음신상품」처럼 붙여 읽던 것을 고쳤습니다. `StatusBadge` · `Tag` · `Mark` · `DueText`의 글 앞뒤와 `ProductCard` 배지 자리 · `CellStack` · `DetailList` 풀이 · `StickyBarItem` · `FileList` · `FileValue`의 글 사이에 보이지 않는 낭독 경계를 두었습니다. `Price`는 `role="paragraph"`를 답니다. 모양은 그대로입니다.
+- **말하지 않던 상태**: 고르기 오류 「입력 오류」 · 찜 처리 중 · 필터 체크 줄 「선택됨 / 선택 안 됨」 · 「하나 이상」 묶음 필수 · 표 고르기 열 「선택」이 들리고, 지금 위치는 `aria-current`로 알립니다. 정렬 못 하는 표 머리에는 누름 처리기를 달지 않습니다.
+- **읽기 전용 표시**: `RadioGroup` · `ChoiceCard`(하나) · `SegmentedControl` · `DateField` · `DateRange` · `TimeField`의 읽기 전용은 이름 끝에 「읽기 전용」을 감춘 글로 붙입니다(NVDA가 이 역할들의 읽기 전용을 말하지 않음). 그림은 그대로입니다.
+- **알림 종류와 수**: 알림 종류(제목 맨 앞 — `ErrorSummary` · `CommandResult` 묶음 이름도 「오류 …」 · 「성공 …」로 시작) · 줄 안 수 배지(「n개」)는 감춘 글로 읽습니다. `ErrorSummary` 제목은 `h2`입니다.
+- **검색 안의 검색**: `FilterBar` · `ListPanel` 도구 줄 안의 `SearchField`는 `form`에 검색 역할 · 이름을 달지 않습니다. 주소 검색 칸은 `aria-haspopup="dialog"`를 답니다.
+- **`OTPField`**: VoiceOver가 번호가 든 칸에 갇혀 다음 글로 넘어가지 못하던 것을 고쳤습니다.
+- **`PhotoManager`**: 사진을 옮기거나(위로 · 아래로) 바꾼 뒤 초점이 같은 사진의 버튼으로 돌아옵니다. 느린 기기에서 곧 사라질 버튼으로 초점이 가던 것을 고쳤습니다.
+- **고스트 클릭**: 누름으로 창이 닫히거나 버튼이 사라진 뒤, 같은 더블클릭의 둘째 누름이 그 자리에 새로 온 다른 컨트롤을 누르던 것을 막습니다. 앱 뿌리의 `NextRouter`(`AriaRouter`)가 켜므로 앱에서 바꿀 것은 없습니다. 따로 누른 클릭 · 같은 컨트롤의 더블클릭 · 500ms가 지난 누름 · 키보드는 그대로입니다.
+
+### Lint & checks
+
+- **`kui-local/sr-gap` · `kui-local/sr-blank`**: 낭독 경계가 빠진 칸 사이와, 블록을 싸는 감춤의 공백을 막습니다(패키지 안쪽 린트 — 앱 린트는 그대로).
+
+### Migration
+
+**판을 구역 랜드마크로 쓰던 곳**
+
+```tsx
+// 전 — 제목만 주면 구역이 되었습니다
+<Panel title="배송 정보">…</Panel>
+
+// 뒤 — 구역이 꼭 필요할 때만 뿌리와 이름을 줍니다
+<Panel as="section" title="배송 정보">…</Panel>
+```
+
+- 앱이 따로 그리던 「본문 바로 가기」가 있으면 걷습니다(두 번 나옵니다).
+- `CommandResultSlot`에 직접 `focus()`를 부르던 곳은 `show(결과, { focus: true })`로 바꿉니다.
+- `ComboBox`가 초점에 열린다고 기대하던 시험은 ↓ 키나 누름으로 엽니다.
+- `ProductCard` 배지를 자식 순서로 찾던 시험은 배지 글이나 역할로 찾습니다.
+
+**전체 변경 기록:** https://github.com/Kriedombu/kriedombu-ui/compare/v0.6.1...v0.7.0
+
 ## [0.6.1](https://github.com/Kriedombu/kriedombu-ui-readme-preview/releases/tag/v0.6.1) — 2026-12-09
 
 `DataTable`의 좁은 폭 리스트 꼴에서 긴 셀 글이 칸 밖으로 넘치던 것을 고쳤습니다. 속성 이름은 바뀌지 않았습니다.
