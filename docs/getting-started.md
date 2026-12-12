@@ -173,22 +173,22 @@ const THEME = { storageKey: "my-theme", colors: { light: "#ffffff", dark: "#1214
 
 ## 6. Error screens
 
-앱 뿌리에 Next 오류 파일 셋을 둡니다. 패키지에 든 황금 페이지(`node_modules/kriedombu-ui/dist/golden/`)를 그대로 옮깁니다.
+앱 루트에 Next 오류 파일 셋을 둡니다. 패키지에 든 황금 페이지(`node_modules/kriedombu-ui/dist/golden/`)를 그대로 옮깁니다.
 
 | 파일 | 뜨는 때 | 황금 페이지 |
 | --- | --- | --- |
 | `app/not-found.tsx` | 없는 주소, `notFound()` | `not-found.tsx` |
 | `app/error.tsx` | 페이지를 그리다 실패 | `error.tsx` |
-| `app/global-error.tsx` | 뿌리 레이아웃까지 실패 | `global-error.tsx` |
+| `app/global-error.tsx` | 루트 레이아웃까지 실패 | `global-error.tsx` |
 
 - 셋 모두 `PlainFrame` 안의 `ErrorState variant="page"`입니다. 손으로 그리지 않습니다.
 - `focusTitle`로 제목에 포커스를 줍니다. 그리다 실패하면 누른 버튼이 사라져 포커스가 body로 떨어지고, 화면 낭독기가 아무것도 읽지 않습니다.
 - `error.tsx`의 다시 시도는 Next `retry`입니다(그 구획을 다시 받아 그림). 오류 메시지는 화면에 보이지 않습니다.
-- 앱 뿌리의 `error.tsx`는 뿌리 레이아웃 아래를 셸 없는 한 장으로 바꿉니다. 같은 폴더의 `layout.tsx`는 감싸지 않으므로, 뿌리 레이아웃에서 난 실패는 `global-error.tsx`가 받습니다.
+- 앱 루트의 `error.tsx`는 루트 레이아웃 아래를 셸 없는 한 장으로 바꿉니다. 같은 폴더의 `layout.tsx`는 감싸지 않으므로, 루트 레이아웃에서 난 실패는 `global-error.tsx`가 받습니다.
 
 ### `global-error.tsx`
 
-뿌리 레이아웃을 바꿔 그리므로 뿌리 레이아웃이 하던 일을 스스로 합니다.
+루트 레이아웃을 바꿔 그리므로 루트 레이아웃이 하던 일을 스스로 합니다.
 
 - `<html>`, `<body>`, 전역 CSS, 글꼴, `ThemeScript`, `ThemeConfigProvider`를 둡니다. 5절과 같은 `<html>` 속성, 글꼴, `THEME`을 써야 모드, 밀도, 모서리, 글꼴이 앱과 같습니다.
 - `metadata`를 내보낼 수 없어 `<title>`을 그립니다.
@@ -200,7 +200,14 @@ const THEME = { storageKey: "my-theme", colors: { light: "#ffffff", dark: "#1214
 패키지는 경계 컴포넌트를 두지 않습니다. 황금 페이지 `panel-boundary.tsx`(Next `catchError` + `ErrorState variant="block"`)를 쓰는 페이지와 같은 폴더에 옮깁니다. `overview-page.tsx`가 쓰는 모습입니다.
 
 ```tsx
+import { DataTable, Panel } from "kriedombu-ui"
+
 import PanelBoundary from "./panel-boundary"
+
+async function RecentOrders() {
+  const orders = await getRecentOrders()
+  return <DataTable label="최근 주문" columns={COLUMNS} rows={orders} />
+}
 
 <Panel title="최근 주문" headingLevel={2}>
   <PanelBoundary>
